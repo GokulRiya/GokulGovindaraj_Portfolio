@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, QueryList, ViewChildren } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import * as AOS from 'aos';
 @Component({
@@ -6,7 +6,11 @@ import * as AOS from 'aos';
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
-export class AppComponent implements OnInit {
+export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
+  @ViewChild('techStackScroller') techStackScroller?: ElementRef<HTMLDivElement>;
+  @ViewChild('worksScroller') worksScroller?: ElementRef<HTMLDivElement>;
+  @ViewChild('projectsScroller') projectsScroller?: ElementRef<HTMLDivElement>;
+
   title = 'Gokul_Portfolio';
   emailForm!: FormGroup;
   isMenuOpen = false;
@@ -18,6 +22,12 @@ export class AppComponent implements OnInit {
   isShowingToast: boolean = false;
 
   isDarkMode = false;
+  canScrollTechPrev = false;
+  canScrollTechNext = true;
+  canScrollWorksPrev = false;
+  canScrollWorksNext = true;
+  canScrollProjectsPrev = false;
+  canScrollProjectsNext = true;
   highlights: string[] = [
     'Healthcare and IoT dashboards with real-time data',
     'Reusable Angular components and clean architecture',
@@ -295,6 +305,77 @@ export class AppComponent implements OnInit {
     }
   }
 
+  ngAfterViewInit(): void {
+    setTimeout(() => {
+      this.onTechStackScroll();
+      this.onWorksScroll();
+      this.onProjectsScroll();
+    }, 0);
+    window.addEventListener('resize', this.handleCarouselsResize);
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('resize', this.handleCarouselsResize);
+  }
+
+  private handleCarouselsResize = (): void => {
+    this.onTechStackScroll();
+    this.onWorksScroll();
+    this.onProjectsScroll();
+  };
+
+  scrollTechStack(direction: 'prev' | 'next'): void {
+    this.scrollCarousel(this.techStackScroller?.nativeElement, '[data-tech-card]', direction);
+  }
+
+  onTechStackScroll(): void {
+    this.updateCarouselState(this.techStackScroller?.nativeElement, 'tech');
+  }
+
+  scrollWorks(direction: 'prev' | 'next'): void {
+    this.scrollCarousel(this.worksScroller?.nativeElement, '[data-work-card]', direction);
+  }
+
+  onWorksScroll(): void {
+    this.updateCarouselState(this.worksScroller?.nativeElement, 'works');
+  }
+
+  scrollProjects(direction: 'prev' | 'next'): void {
+    this.scrollCarousel(this.projectsScroller?.nativeElement, '[data-project-card]', direction);
+  }
+
+  onProjectsScroll(): void {
+    this.updateCarouselState(this.projectsScroller?.nativeElement, 'projects');
+  }
+
+  private scrollCarousel(el: HTMLDivElement | undefined, cardSelector: string, direction: 'prev' | 'next'): void {
+    if (!el) return;
+    const firstCard = el.querySelector<HTMLElement>(cardSelector);
+    const cardWidth = firstCard?.offsetWidth ?? Math.round(el.clientWidth * 0.8);
+    const styles = window.getComputedStyle(el);
+    const gap = parseFloat(styles.columnGap || styles.gap || '20') || 20;
+    const amount = cardWidth + gap;
+    el.scrollBy({ left: direction === 'next' ? amount : -amount, behavior: 'smooth' });
+  }
+
+  private updateCarouselState(el: HTMLDivElement | undefined, key: 'tech' | 'works' | 'projects'): void {
+    if (!el) return;
+    const maxScrollLeft = el.scrollWidth - el.clientWidth;
+    const canPrev = el.scrollLeft > 8;
+    const canNext = el.scrollLeft < maxScrollLeft - 8;
+
+    if (key === 'tech') {
+      this.canScrollTechPrev = canPrev;
+      this.canScrollTechNext = canNext;
+    } else if (key === 'works') {
+      this.canScrollWorksPrev = canPrev;
+      this.canScrollWorksNext = canNext;
+    } else {
+      this.canScrollProjectsPrev = canPrev;
+      this.canScrollProjectsNext = canNext;
+    }
+  }
+
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;
   }
@@ -375,6 +456,12 @@ export class AppComponent implements OnInit {
     } else {
       this.projects = this.allProjects.filter(car => car.category === type); // filtered list
     }
+
+    setTimeout(() => {
+      const el = this.projectsScroller?.nativeElement;
+      if (el) el.scrollTo({ left: 0, behavior: 'smooth' });
+      this.onProjectsScroll();
+    }, 0);
   }
 
 
