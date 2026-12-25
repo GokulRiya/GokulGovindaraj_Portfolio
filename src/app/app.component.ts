@@ -22,7 +22,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   message: string = '';
   isShowingToast: boolean = false;
 
-  isDarkMode = true;
+  isDarkMode = false;
   canScrollTechPrev = false;
   canScrollTechNext = true;
   canScrollWorksPrev = false;
