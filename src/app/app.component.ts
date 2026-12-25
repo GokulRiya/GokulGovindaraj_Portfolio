@@ -10,6 +10,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('techStackScroller') techStackScroller?: ElementRef<HTMLDivElement>;
   @ViewChild('worksScroller') worksScroller?: ElementRef<HTMLDivElement>;
   @ViewChild('projectsScroller') projectsScroller?: ElementRef<HTMLDivElement>;
+  @ViewChild('certificationsScroller') certificationsScroller?: ElementRef<HTMLDivElement>;
 
   title = 'Gokul_Portfolio';
   emailForm!: FormGroup;
@@ -21,13 +22,18 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   message: string = '';
   isShowingToast: boolean = false;
 
-  isDarkMode = false;
+  isDarkMode = true;
   canScrollTechPrev = false;
   canScrollTechNext = true;
   canScrollWorksPrev = false;
   canScrollWorksNext = true;
   canScrollProjectsPrev = false;
   canScrollProjectsNext = true;
+  canScrollCertsPrev = false;
+  canScrollCertsNext = true;
+  techCarouselInteracted = false;
+  worksCarouselInteracted = false;
+  projectsCarouselInteracted = false;
   highlights: string[] = [
     'Healthcare and IoT dashboards with real-time data',
     'Reusable Angular components and clean architecture',
@@ -266,14 +272,18 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   ];
 
   constructor(private fb: FormBuilder) {
+    try {
+      this.isDarkMode = localStorage.getItem('theme') !== 'light';
+    } catch {
+      this.isDarkMode = true;
+    }
+    this.applyTheme();
     if (window.location.hash) {
       history.replaceState(null, '', window.location.pathname);
     }
   }
 
   ngOnInit() {
-    this.isDarkMode = true;
-    this.applyTheme();
     AOS.init({
       duration: 1000,
       easing: 'ease-in-out',
@@ -310,6 +320,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
       this.onTechStackScroll();
       this.onWorksScroll();
       this.onProjectsScroll();
+      this.onCertificationsScroll();
     }, 0);
     window.addEventListener('resize', this.handleCarouselsResize);
   }
@@ -322,9 +333,11 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     this.onTechStackScroll();
     this.onWorksScroll();
     this.onProjectsScroll();
+    this.onCertificationsScroll();
   };
 
   scrollTechStack(direction: 'prev' | 'next'): void {
+    this.techCarouselInteracted = true;
     this.scrollCarousel(this.techStackScroller?.nativeElement, '[data-tech-card]', direction);
   }
 
@@ -333,6 +346,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   scrollWorks(direction: 'prev' | 'next'): void {
+    this.worksCarouselInteracted = true;
     this.scrollCarousel(this.worksScroller?.nativeElement, '[data-work-card]', direction);
   }
 
@@ -341,11 +355,20 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   scrollProjects(direction: 'prev' | 'next'): void {
+    this.projectsCarouselInteracted = true;
     this.scrollCarousel(this.projectsScroller?.nativeElement, '[data-project-card]', direction);
   }
 
   onProjectsScroll(): void {
     this.updateCarouselState(this.projectsScroller?.nativeElement, 'projects');
+  }
+
+  scrollCertifications(direction: 'prev' | 'next'): void {
+    this.scrollCarousel(this.certificationsScroller?.nativeElement, '[data-cert-card]', direction);
+  }
+
+  onCertificationsScroll(): void {
+    this.updateCarouselState(this.certificationsScroller?.nativeElement, 'certifications');
   }
 
   private scrollCarousel(el: HTMLDivElement | undefined, cardSelector: string, direction: 'prev' | 'next'): void {
@@ -358,7 +381,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     el.scrollBy({ left: direction === 'next' ? amount : -amount, behavior: 'smooth' });
   }
 
-  private updateCarouselState(el: HTMLDivElement | undefined, key: 'tech' | 'works' | 'projects'): void {
+  private updateCarouselState(el: HTMLDivElement | undefined, key: 'tech' | 'works' | 'projects' | 'certifications'): void {
     if (!el) return;
     const maxScrollLeft = el.scrollWidth - el.clientWidth;
     const canPrev = el.scrollLeft > 8;
@@ -370,9 +393,12 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     } else if (key === 'works') {
       this.canScrollWorksPrev = canPrev;
       this.canScrollWorksNext = canNext;
-    } else {
+    } else if (key === 'projects') {
       this.canScrollProjectsPrev = canPrev;
       this.canScrollProjectsNext = canNext;
+    } else {
+      this.canScrollCertsPrev = canPrev;
+      this.canScrollCertsNext = canNext;
     }
   }
 

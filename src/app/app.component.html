@@ -1,9 +1,9 @@
-<header>
+﻿<header>
   <!-- NAVBAR -->
   <nav [ngClass]="{
-    'bg-white sm:bg-white/30 text-black border-b border-white/5 shadow-md shadow-gray-900/10': !isDarkMode,
-    'bg-black sm:bg-black/30 text-white border-b border-white/10 shadow-lg shadow-purple-500/20': isDarkMode
-  }" class="fixed top-0 left-0 w-full z-50 backdrop-blur-xl transition-all duration-300">
+    'bg-white/90 sm:bg-white/30 text-black border-b-0 shadow-sm shadow-gray-900/5': !isDarkMode,
+    'bg-black/90 sm:bg-black/30 text-white border-b-0 shadow-none': isDarkMode
+  }" class="fixed top-0 left-0 w-full z-50 backdrop-blur-xl">
     <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
 
       <!-- Logo -->
@@ -156,11 +156,6 @@
     bg-gray-100 text-gray-900
     dark:bg-black dark:text-white">
 
-      <!-- Background Glow -->
-      <div class="absolute top-1/4 -left-20 w-[400px] h-[400px] bg-purple-500/10 dark:bg-purple-600/20
-          blur-[140px] rounded-full opacity-40 pointer-events-none"></div>
-      <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-indigo-500/10 dark:bg-indigo-600/10
-          blur-[140px] rounded-full opacity-40 pointer-events-none"></div>
 
       <div class="relative max-w-4xl xl:max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
 
@@ -268,12 +263,6 @@
     <section id="works" class="relative py-20 px-6 overflow-hidden transition-colors duration-500
     bg-white text-gray-900 dark:bg-black dark:text-white">
 
-      <!-- Background Glow -->
-      <div class="absolute top-1/3 left-0 w-[400px] h-[400px] bg-purple-500/10 dark:bg-purple-600/10
-          blur-[140px] rounded-full pointer-events-none"></div>
-      <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-indigo-500/10 dark:bg-indigo-600/10
-          blur-[140px] rounded-full pointer-events-none"></div>
-
       <!-- Section Header -->
       <div class="relative max-w-4xl mx-auto text-center mb-16" data-aos="fade-up" data-aos-duration="1000">
         <p
@@ -294,83 +283,93 @@
       </div>
 
       <!-- Works Carousel -->
-      <div class="relative max-w-4xl xl:max-w-6xl mx-auto" data-aos="fade-up" data-aos-delay="100">
-        <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-16 bg-gradient-to-r from-white dark:from-black to-transparent transition-opacity duration-300"
-          [class.opacity-0]="!canScrollWorksPrev" [class.opacity-100]="canScrollWorksPrev"></div>
-        <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-16 bg-gradient-to-l from-white dark:from-black to-transparent transition-opacity duration-300"
-          [class.opacity-0]="!canScrollWorksNext" [class.opacity-100]="canScrollWorksNext"></div>
+      <div class="max-w-4xl xl:max-w-6xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+        <div class="flex justify-end gap-3 mb-4">
+          <button type="button" (click)="scrollWorks('prev')" [disabled]="!canScrollWorksPrev"
+            aria-label="Previous work"
+            class="h-11 w-11 rounded-full border border-gray-200 dark:border-gray-700 bg-white/90 dark:bg-[#171923]/90 text-gray-700 dark:text-gray-200 shadow-md backdrop-blur flex items-center justify-center transition-all duration-300 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:text-gray-700 dark:disabled:hover:border-gray-700 dark:disabled:hover:text-gray-200">
+            <i class="ri-arrow-left-s-line text-2xl"></i>
+          </button>
+          <button type="button" (click)="scrollWorks('next')" [disabled]="!canScrollWorksNext" aria-label="Next work"
+            class="h-11 w-11 rounded-full border border-gray-200 dark:border-gray-700 bg-white/90 dark:bg-[#171923]/90 text-gray-700 dark:text-gray-200 shadow-md backdrop-blur flex items-center justify-center transition-all duration-300 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:text-gray-700 dark:disabled:hover:border-gray-700 dark:disabled:hover:text-gray-200">
+            <i class="ri-arrow-right-s-line text-2xl"></i>
+          </button>
+        </div>
 
-        <button type="button" (click)="scrollWorks('prev')" [disabled]="!canScrollWorksPrev" aria-label="Previous work"
-          class="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full border border-gray-200 dark:border-gray-700 bg-white/90 dark:bg-[#171923]/90 text-gray-700 dark:text-gray-200 shadow-lg backdrop-blur flex items-center justify-center transition-all duration-300 opacity-70 hover:opacity-100 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:text-gray-700 disabled:hover:opacity-30">
-          <i class="ri-arrow-left-s-line text-2xl"></i>
-        </button>
-        <button type="button" (click)="scrollWorks('next')" [disabled]="!canScrollWorksNext" aria-label="Next work"
-          class="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full border border-gray-200 dark:border-gray-700 bg-white/90 dark:bg-[#171923]/90 text-gray-700 dark:text-gray-200 shadow-lg backdrop-blur flex items-center justify-center transition-all duration-300 opacity-70 hover:opacity-100 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:text-gray-700 disabled:hover:opacity-30">
-          <i class="ri-arrow-right-s-line text-2xl"></i>
-        </button>
+        <div class="relative">
+          <div
+            class="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-16 bg-gradient-to-r from-white dark:from-black to-transparent transition-opacity duration-300"
+            [class.opacity-0]="!canScrollWorksPrev" [class.opacity-100]="canScrollWorksPrev"></div>
+          <div
+            class="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-16 bg-gradient-to-l from-white dark:from-black to-transparent transition-opacity duration-300"
+            [class.opacity-0]="!canScrollWorksNext" [class.opacity-100]="canScrollWorksNext"></div>
 
-        <div #worksScroller (scroll)="onWorksScroll()"
-          class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory px-10 sm:px-14 py-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          <div #worksScroller (scroll)="onWorksScroll()"
+            class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory px-1 py-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
 
-          <div *ngFor="let work of works; let i = index" data-work-card data-aos="fade-up" [attr.data-aos-delay]="i * 80"
-            class="group relative rounded-3xl p-px cursor-pointer
+            <div *ngFor="let work of works; let i = index" data-work-card data-aos="fade-up"
+              [attr.data-aos-delay]="i * 80" class="group relative rounded-3xl p-px cursor-pointer
                   bg-gradient-to-br from-gray-200 to-gray-100
                   dark:from-white/15 dark:to-white/[0.03]
-                  hover:from-purple-500 hover:to-indigo-500
-                  transition-all duration-500 hover:-translate-y-1
-                  hover:shadow-2xl hover:shadow-purple-500/20
+                  hover:from-purple-500/70 hover:to-indigo-500/70
+                  transition-all duration-500 ease-out hover:-translate-y-2
+                  shadow-none hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.18)]
+                  dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)]
                   snap-start shrink-0 w-[86%] sm:w-[72%] lg:w-[46%] xl:w-[38%]">
 
-            <!-- Inner card -->
-            <div class="relative h-full overflow-hidden rounded-[23px] p-6 flex flex-col min-h-[320px]
+              <!-- Inner card -->
+              <div class="relative h-full overflow-hidden rounded-[23px] p-6 flex flex-col min-h-[320px]
                     bg-white dark:bg-[#0f1117]">
 
-              <!-- Big faint number -->
-              <span class="absolute top-2 right-5 text-7xl font-black select-none pointer-events-none
+                <!-- Big faint number -->
+                <span class="absolute top-2 right-5 text-7xl font-black select-none pointer-events-none
                        text-gray-900/5 dark:text-white/5
                        group-hover:text-purple-500/20 transition-colors duration-500">
-                {{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }} </span>
+                  {{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }} </span>
 
-              <!-- Icon tile -->
-              <div class="w-12 h-12 rounded-3xl flex items-center justify-center text-xl text-white mb-5
+                    <!-- Icon tile -->
+                    <div class="w-12 h-12 rounded-3xl flex items-center justify-center text-xl text-white mb-5
                       bg-gradient-to-br shadow-lg
-                      group-hover:scale-110 group-hover:-rotate-6 transition-all duration-300" [ngClass]="work.gradient">
-                <i [class]="work.icon"></i>
-              </div>
+                      group-hover:scale-110 group-hover:-rotate-6 transition-all duration-300"
+                      [ngClass]="work.gradient">
+                      <i [class]="work.icon"></i>
+                    </div>
 
-              <!-- Category -->
-              <p class="text-[11px] font-semibold tracking-widest uppercase text-purple-500 dark:text-purple-400 mb-2">
-                {{ work.category }}
-              </p>
+                    <!-- Category -->
+                    <p
+                      class="text-[11px] font-semibold tracking-widest uppercase text-purple-500 dark:text-purple-400 mb-2">
+                      {{ work.category }}
+                    </p>
 
-              <h3 class="text-xl font-semibold mb-2">{{ work.title }}</h3>
+                    <h3 class="text-xl font-semibold mb-2">{{ work.title }}</h3>
 
-              <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-400 mb-5">
-                {{ work.description }}
-              </p>
+                    <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-400 mb-5">
+                      {{ work.description }}
+                    </p>
 
-              <!-- Tech chips -->
-              <div class="flex flex-wrap gap-2 mt-auto mb-5">
-                <span *ngFor="let tag of work.tags" class="px-3 py-1 rounded-full text-[11px] font-medium
+                    <!-- Tech chips -->
+                    <div class="flex flex-wrap gap-2 mt-auto mb-5">
+                      <span *ngFor="let tag of work.tags" class="px-3 py-1 rounded-full text-[11px] font-medium
                          bg-gray-100 text-gray-600
                          dark:bg-white/5 dark:text-gray-300
                          border border-gray-200 dark:border-white/10">
-                  {{ tag }}
-                </span>
-              </div>
+                        {{ tag }}
+                      </span>
+                    </div>
 
-              <!-- Footer link -->
-              <div class="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-white/10">
-                <span class="text-xs text-gray-500 dark:text-gray-500">{{ work.type }}</span>
-                <a *ngIf="work.link" [href]="work.link" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-medium text-purple-600 dark:text-purple-400
+                    <!-- Footer link -->
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-white/10">
+                      <span class="text-xs text-gray-500 dark:text-gray-500">{{ work.type }}</span>
+                      <a *ngIf="work.link" [href]="work.link" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-medium text-purple-600 dark:text-purple-400
                       group-hover:gap-3 transition-all duration-300">
-                  View project <i class="fa-solid fa-arrow-right text-xs"></i>
-                </a>
+                        View project <i class="fa-solid fa-arrow-right text-xs"></i>
+                      </a>
+                    </div>
+
               </div>
-
             </div>
-          </div>
 
+          </div>
         </div>
       </div>
     </section>
@@ -381,11 +380,6 @@
     dark:from-[#0f1117] dark:to-black
     text-gray-900 dark:text-white">
 
-      <!-- Background Glow -->
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px]
-          bg-purple-500/10 dark:bg-purple-600/20 blur-[140px] rounded-full opacity-40 pointer-events-none"></div>
-      <div class="absolute bottom-0 left-0 w-[400px] h-[400px]
-          bg-indigo-500/10 dark:bg-indigo-600/10 blur-[140px] rounded-full opacity-40 pointer-events-none"></div>
 
       <div class="relative max-w-4xl xl:max-w-6xl mx-auto">
 
@@ -420,120 +414,134 @@
         </div>
 
         <!-- Projects Carousel -->
-        <div class="relative" data-aos="fade-up" data-aos-delay="100">
-          <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-16 bg-gradient-to-r from-gray-50 dark:from-[#0f1117] to-transparent transition-opacity duration-300"
-            [class.opacity-0]="!canScrollProjectsPrev" [class.opacity-100]="canScrollProjectsPrev"></div>
-          <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-16 bg-gradient-to-l from-white dark:from-black to-transparent transition-opacity duration-300"
-            [class.opacity-0]="!canScrollProjectsNext" [class.opacity-100]="canScrollProjectsNext"></div>
+        <div data-aos="fade-up" data-aos-delay="100">
+          <div class="flex justify-end gap-3 mb-4">
+            <button type="button" (click)="scrollProjects('prev')" [disabled]="!canScrollProjectsPrev"
+              aria-label="Previous project"
+              class="h-11 w-11 rounded-full border border-gray-200 dark:border-gray-700 bg-white/90 dark:bg-[#171923]/90 text-gray-700 dark:text-gray-200 shadow-md backdrop-blur flex items-center justify-center transition-all duration-300 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:text-gray-700 dark:disabled:hover:border-gray-700 dark:disabled:hover:text-gray-200">
+              <i class="ri-arrow-left-s-line text-2xl"></i>
+            </button>
+            <button type="button" (click)="scrollProjects('next')" [disabled]="!canScrollProjectsNext"
+              aria-label="Next project"
+              class="h-11 w-11 rounded-full border border-gray-200 dark:border-gray-700 bg-white/90 dark:bg-[#171923]/90 text-gray-700 dark:text-gray-200 shadow-md backdrop-blur flex items-center justify-center transition-all duration-300 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:text-gray-700 dark:disabled:hover:border-gray-700 dark:disabled:hover:text-gray-200">
+              <i class="ri-arrow-right-s-line text-2xl"></i>
+            </button>
+          </div>
 
-          <button type="button" (click)="scrollProjects('prev')" [disabled]="!canScrollProjectsPrev" aria-label="Previous project"
-            class="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full border border-gray-200 dark:border-gray-700 bg-white/90 dark:bg-[#171923]/90 text-gray-700 dark:text-gray-200 shadow-lg backdrop-blur flex items-center justify-center transition-all duration-300 opacity-70 hover:opacity-100 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:text-gray-700 disabled:hover:opacity-30">
-            <i class="ri-arrow-left-s-line text-2xl"></i>
-          </button>
-          <button type="button" (click)="scrollProjects('next')" [disabled]="!canScrollProjectsNext" aria-label="Next project"
-            class="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full border border-gray-200 dark:border-gray-700 bg-white/90 dark:bg-[#171923]/90 text-gray-700 dark:text-gray-200 shadow-lg backdrop-blur flex items-center justify-center transition-all duration-300 opacity-70 hover:opacity-100 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:text-gray-700 disabled:hover:opacity-30">
-            <i class="ri-arrow-right-s-line text-2xl"></i>
-          </button>
+          <div class="relative">
+            <div
+              class="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-16 bg-gradient-to-r from-gray-50 dark:from-[#0f1117] to-transparent transition-opacity duration-300"
+              [class.opacity-0]="!canScrollProjectsPrev" [class.opacity-100]="canScrollProjectsPrev"></div>
+            <div
+              class="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-16 bg-gradient-to-l from-white dark:from-black to-transparent transition-opacity duration-300"
+              [class.opacity-0]="!canScrollProjectsNext" [class.opacity-100]="canScrollProjectsNext"></div>
 
-          <div #projectsScroller (scroll)="onProjectsScroll()"
-            class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory px-10 sm:px-14 py-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            <div #projectsScroller (scroll)="onProjectsScroll()"
+              class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory px-1 py-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
 
-            <div *ngFor="let car of projects; let i = index" data-project-card data-aos="zoom-in-up" [attr.data-aos-delay]="i * 80" class="group relative rounded-3xl p-px
+              <div *ngFor="let car of projects; let i = index" data-project-card data-aos="zoom-in-up"
+                [attr.data-aos-delay]="i * 80" class="group relative rounded-3xl p-px
                     bg-gradient-to-br from-gray-200 to-gray-100
                     dark:from-white/15 dark:to-white/[0.03]
-                    hover:from-purple-500 hover:to-indigo-500
-                    transition-all duration-500 hover:-translate-y-1
-                    hover:shadow-2xl hover:shadow-purple-500/20
+                    hover:from-purple-500/70 hover:to-indigo-500/70
+                    transition-all duration-500 ease-out hover:-translate-y-2
+                    shadow-none hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.18)]
+                    dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)]
                     snap-start shrink-0 w-[86%] sm:w-[72%] lg:w-[46%] xl:w-[38%]">
 
-              <div class="h-full flex flex-col overflow-hidden rounded-[23px] bg-white dark:bg-[#0f1117] min-h-[470px]">
+                <div
+                  class="h-full flex flex-col overflow-hidden rounded-[23px] bg-white dark:bg-[#0f1117] min-h-[470px]">
 
-                <!-- Image -->
-                <div class="relative h-[220px] overflow-hidden flex items-center justify-center
+                  <!-- Image -->
+                  <div class="relative h-[220px] overflow-hidden flex items-center justify-center
               bg-gradient-to-br from-purple-50 to-indigo-50
               dark:from-purple-500/10 dark:to-indigo-500/10">
-                  <img [src]="car.image" [alt]="car.name" loading="lazy" decoding="async" width="193" height="193" class="object-contain drop-shadow-xl
+                    <img [src]="car.image" [alt]="car.name" loading="lazy" decoding="async" width="193" height="193"
+                      class="object-contain drop-shadow-xl
                 transition-transform duration-700 group-hover:scale-110" />
 
-                  <!-- Project number -->
-                  <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold
+                    <!-- Project number -->
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold
                  bg-black/40 backdrop-blur text-white border border-white/20">
-                    {{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }} </span>
+                      {{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }} </span>
 
-                  <!-- Hover action (only if there is a link) -->
-                  <a *ngIf="car.apkLink || car.link" [href]="car.apkLink || car.link" target="_blank" rel="noopener"
-                    aria-label="Arrow" title="Arrow" class="absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center
+                        <!-- Hover action (only if there is a link) -->
+                        <a *ngIf="car.apkLink || car.link" [href]="car.apkLink || car.link" target="_blank"
+                          rel="noopener" aria-label="Arrow" title="Arrow" class="absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center
               bg-white text-gray-900 shadow-lg
               opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0
               transition-all duration-300 hover:bg-purple-600 hover:text-white">
-                    <i class="ri-arrow-right-up-line text-lg"></i>
-                  </a>
-                </div>
+                          <i class="ri-arrow-right-up-line text-lg"></i>
+                        </a>
+                  </div>
 
-                <!-- Content -->
-                <div class="flex flex-col flex-1 p-6">
+                  <!-- Content -->
+                  <div class="flex flex-col flex-1 p-6">
 
-                  <p class="text-[11px] font-semibold tracking-widest uppercase text-purple-500 dark:text-purple-400 mb-2">
-                    {{ car.title }}
-                  </p>
+                    <p
+                      class="text-[11px] font-semibold tracking-widest uppercase text-purple-500 dark:text-purple-400 mb-2">
+                      {{ car.title }}
+                    </p>
 
-                  <h3 class="text-xl font-semibold mb-2 text-gray-900 dark:text-white
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900 dark:text-white
              group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors">
-                    {{ car.name }}
-                  </h3>
+                      {{ car.name }}
+                    </h3>
 
-                  <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-400 mb-4 line-clamp-3"
-                    title="{{ car.description }}">
-                    {{ car.description }}
-                  </p>
+                    <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-400 mb-4 line-clamp-3"
+                      title="{{ car.description }}">
+                      {{ car.description }}
+                    </p>
 
-                  <div class="flex flex-wrap gap-2 mb-5">
-                    <span *ngFor="let t of car.tech" class="px-3 py-1 rounded-full text-[11px] font-medium
+                    <div class="flex flex-wrap gap-2 mb-5">
+                      <span *ngFor="let t of car.tech" class="px-3 py-1 rounded-full text-[11px] font-medium
                  bg-purple-50 text-purple-700 border border-purple-100
                  dark:bg-purple-500/10 dark:text-purple-300 dark:border-purple-500/20">
-                      {{ t }}
-                    </span>
-                  </div>
+                        {{ t }}
+                      </span>
+                    </div>
 
-                  <div class="mt-auto pt-4 border-t border-gray-200 dark:border-white/10 flex flex-wrap items-center gap-3">
+                    <div
+                      class="mt-auto pt-4 border-t border-gray-200 dark:border-white/10 flex flex-wrap items-center gap-3">
 
-                    <a *ngIf="car.link" [href]="car.link" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg
+                      <a *ngIf="car.link" [href]="car.link" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg
               bg-gradient-to-r from-purple-600 to-indigo-600 text-white
               hover:shadow-lg hover:shadow-purple-500/30 transition-all duration-300">
-                      Live Demo <i class="ri-external-link-line"></i>
-                    </a>
+                        Live Demo <i class="ri-external-link-line"></i>
+                      </a>
 
-                    <a *ngIf="car.apkLink" [href]="car.apkLink" [attr.download]="car.name + '.apk'" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg
+                      <a *ngIf="car.apkLink" [href]="car.apkLink" [attr.download]="car.name + '.apk'" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg
               bg-gradient-to-r from-green-600 to-emerald-600 text-white
               hover:shadow-lg hover:shadow-emerald-500/30 transition-all duration-300">
-                      Download APK <i class="ri-download-2-line"></i>
-                    </a>
+                        Download APK <i class="ri-download-2-line"></i>
+                      </a>
 
-                    <a *ngIf="car.playStore" [href]="car.playStore" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg
+                      <a *ngIf="car.playStore" [href]="car.playStore" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg
               border border-gray-300 dark:border-white/20 text-gray-700 dark:text-gray-200
               hover:border-purple-500 hover:text-purple-600 transition-all duration-300">
-                      <i class="ri-google-play-line"></i> Play Store
-                    </a>
+                        <i class="ri-google-play-line"></i> Play Store
+                      </a>
 
-                    <a *ngIf="car.github" [href]="car.github" target="_blank" rel="noopener" aria-label="GitHub"
-                      title="View on Github" class="ml-auto w-9 h-9 rounded-lg flex items-center justify-center
+                      <a *ngIf="car.github" [href]="car.github" target="_blank" rel="noopener" aria-label="GitHub"
+                        title="View on Github" class="ml-auto w-9 h-9 rounded-lg flex items-center justify-center
               border border-gray-300 dark:border-white/20 text-gray-700 dark:text-gray-200
               hover:border-purple-500 hover:text-purple-600 transition-all duration-300">
-                      <i class="ri-github-line text-lg"></i>
-                    </a>
+                        <i class="ri-github-line text-lg"></i>
+                      </a>
+                    </div>
+
                   </div>
-
                 </div>
               </div>
-            </div>
 
-            <!-- Empty State -->
-            <div *ngIf="projects.length == 0" data-aos="fade-in" class="w-full flex flex-col items-center gap-3 py-16
+              <!-- Empty State -->
+              <div *ngIf="projects.length == 0" data-aos="fade-in" class="w-full flex flex-col items-center gap-3 py-16
                     text-gray-500 dark:text-gray-400">
-              <i class="ri-folder-open-line text-5xl opacity-40"></i>
-              <p>No Projects Found</p>
-            </div>
+                <i class="ri-folder-open-line text-5xl opacity-40"></i>
+                <p>No Projects Found</p>
+              </div>
 
+            </div>
           </div>
         </div>
       </div>
@@ -544,13 +552,6 @@
     bg-gray-100 text-gray-900
     dark:bg-[#0f1117] dark:text-white overflow-hidden">
 
-      <!-- Background Glow -->
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px]
-          bg-purple-500/10 dark:bg-purple-600/20
-          blur-[140px] rounded-full opacity-40"></div>
-      <div class="absolute bottom-0 right-0 w-[400px] h-[400px]
-          bg-indigo-500/10 dark:bg-indigo-600/10
-          blur-[140px] rounded-full opacity-40"></div>
 
       <div class="relative max-w-6xl xl:max-w-7xl mx-auto">
 
@@ -574,60 +575,63 @@
         </div>
 
         <!-- Skills Carousel -->
-        <div class="relative" data-aos="fade-up" data-aos-delay="100">
-          <!-- Edge fades to hint prev/next cards -->
-          <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-16 bg-gradient-to-r from-gray-100 dark:from-[#0f1117] to-transparent transition-opacity duration-300"
-            [class.opacity-0]="!canScrollTechPrev" [class.opacity-100]="canScrollTechPrev"></div>
-          <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-16 bg-gradient-to-l from-gray-100 dark:from-[#0f1117] to-transparent transition-opacity duration-300"
-            [class.opacity-0]="!canScrollTechNext" [class.opacity-100]="canScrollTechNext"></div>
+        <div data-aos="fade-up" data-aos-delay="100">
+          <div class="flex justify-end gap-3 mb-4">
+            <button type="button" (click)="scrollTechStack('prev')" [disabled]="!canScrollTechPrev"
+              aria-label="Previous tech"
+              class="h-11 w-11 rounded-full border border-gray-200 dark:border-gray-700 bg-white/90 dark:bg-[#171923]/90 text-gray-700 dark:text-gray-200 shadow-md backdrop-blur flex items-center justify-center transition-all duration-300 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:text-gray-700 dark:disabled:hover:border-gray-700 dark:disabled:hover:text-gray-200">
+              <i class="ri-arrow-left-s-line text-2xl"></i>
+            </button>
+            <button type="button" (click)="scrollTechStack('next')" [disabled]="!canScrollTechNext"
+              aria-label="Next tech"
+              class="h-11 w-11 rounded-full border border-gray-200 dark:border-gray-700 bg-white/90 dark:bg-[#171923]/90 text-gray-700 dark:text-gray-200 shadow-md backdrop-blur flex items-center justify-center transition-all duration-300 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:text-gray-700 dark:disabled:hover:border-gray-700 dark:disabled:hover:text-gray-200">
+              <i class="ri-arrow-right-s-line text-2xl"></i>
+            </button>
+          </div>
 
-          <!-- Controls -->
-          <button type="button" (click)="scrollTechStack('prev')" [disabled]="!canScrollTechPrev"
-            aria-label="Previous tech"
-            class="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full border border-gray-200 dark:border-gray-700 bg-white/90 dark:bg-[#171923]/90 text-gray-700 dark:text-gray-200 shadow-lg backdrop-blur flex items-center justify-center transition-all duration-300 opacity-70 hover:opacity-100 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:text-gray-700 disabled:hover:opacity-30">
-            <i class="ri-arrow-left-s-line text-2xl"></i>
-          </button>
-          <button type="button" (click)="scrollTechStack('next')" [disabled]="!canScrollTechNext"
-            aria-label="Next tech"
-            class="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full border border-gray-200 dark:border-gray-700 bg-white/90 dark:bg-[#171923]/90 text-gray-700 dark:text-gray-200 shadow-lg backdrop-blur flex items-center justify-center transition-all duration-300 opacity-70 hover:opacity-100 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:text-gray-700 disabled:hover:opacity-30">
-            <i class="ri-arrow-right-s-line text-2xl"></i>
-          </button>
+          <div class="relative">
+            <!-- Edge fades to hint prev/next cards -->
+            <div
+              class="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-16 bg-gradient-to-r from-gray-100 dark:from-[#0f1117] to-transparent transition-opacity duration-300"
+              [class.opacity-0]="!canScrollTechPrev" [class.opacity-100]="canScrollTechPrev"></div>
+            <div
+              class="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-16 bg-gradient-to-l from-gray-100 dark:from-[#0f1117] to-transparent transition-opacity duration-300"
+              [class.opacity-0]="!canScrollTechNext" [class.opacity-100]="canScrollTechNext"></div>
 
-          <div #techStackScroller (scroll)="onTechStackScroll()"
-            class="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory px-10 sm:px-14 py-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            <div #techStackScroller (scroll)="onTechStackScroll()"
+              class="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory px-1 py-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
 
-            <div *ngFor="let feature of features; let i = index" data-tech-card data-aos="zoom-in-up" [attr.data-aos-delay]="i * 50"
-              class="group relative overflow-hidden rounded-3xl p-6 min-h-[220px]
+              <div *ngFor="let feature of features; let i = index" data-tech-card data-aos="zoom-in-up"
+                [attr.data-aos-delay]="i * 50" class="group relative overflow-hidden rounded-3xl p-6 min-h-[220px]
                     bg-gradient-to-br text-white
-                    shadow-lg transition-all duration-300 ease-out
-                    hover:-translate-y-1.5 hover:shadow-2xl cursor-pointer
+                    shadow-none transition-all duration-500 ease-out
+                    hover:-translate-y-2 cursor-pointer
                     snap-start shrink-0
-                    w-[78%] min-[420px]:w-[68%] sm:w-[46%] lg:w-[31%] xl:w-[22.5%]"
-              [ngClass]="feature.gradient">
+                    w-[78%] min-[420px]:w-[68%] sm:w-[46%] lg:w-[31%] xl:w-[22.5%]" [ngClass]="feature.gradient">
 
-              <!-- Content -->
-              <div class="relative z-10">
-                <p class="text-xs font-semibold tracking-widest uppercase text-white/80">
-                  {{ feature.title }}
-                </p>
+                <!-- Content -->
+                <div class="relative z-10">
+                  <p class="text-xs font-semibold tracking-widest uppercase text-white/80">
+                    {{ feature.title }}
+                  </p>
 
-                <!-- Accent line -->
-                <div class="h-1 w-8 my-1 rounded-full bg-white/70"></div>
+                  <!-- Accent line -->
+                  <div class="h-1 w-8 my-1 rounded-full bg-white/70"></div>
 
-                <p class="text-sm leading-relaxed text-white/85 max-w-[85%]">
-                  {{ feature.description }}
-                </p>
-              </div>
+                  <p class="text-sm leading-relaxed text-white/85 max-w-[85%]">
+                    {{ feature.description }}
+                  </p>
+                </div>
 
-              <!-- Large faint icon -->
-              <i [class]="feature.icon" class="absolute -bottom-4 -right-4 text-[110px] leading-none
+                <!-- Large faint icon -->
+                <i [class]="feature.icon" class="absolute -bottom-4 -right-4 text-[110px] leading-none
                     opacity-20 group-hover:opacity-30
                     group-hover:scale-110 group-hover:-rotate-6
                     transition-all duration-500 pointer-events-none"></i>
+              </div>
+
             </div>
-
           </div>
-
         </div>
       </div>
     </section>
@@ -637,7 +641,7 @@
          bg-white dark:bg-black
          text-gray-900 dark:text-white" id="experience">
 
-      <div class="max-w-4xl xl:max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16">
+      <div class="max-w-4xl xl:max-w-6xl mx-auto space-y-16">
 
         <!-- ================= EXPERIENCE ================= -->
         <div>
@@ -649,158 +653,132 @@
             </span>
           </h2>
 
-          <div class="grid grid-cols-1 gap-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
             <!-- Card 1 -->
-            <div data-aos="fade-up" data-aos-delay="200" class="group relative overflow-hidden rounded-3xl border border-purple-200/80 dark:border-purple-500/30 bg-white dark:bg-[#12111a] p-5 sm:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-500/10">
-              <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-purple-500 via-fuchsia-500 to-purple-400"></div>
-              <div class="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-purple-500/10 blur-2xl pointer-events-none"></div>
+            <div data-aos="fade-up" data-aos-delay="200"
+              class="group relative overflow-hidden rounded-3xl border border-purple-200/80 dark:border-purple-500/30 bg-white dark:bg-[#12111a] p-5 sm:p-6 shadow-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)]">
+              <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-purple-500 via-fuchsia-500 to-purple-400">
+              </div>
+              <div
+                class="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-purple-500/10 blur-2xl pointer-events-none">
+              </div>
 
-              <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5">
-                <div class="shrink-0 h-16 w-16 rounded-2xl bg-white border border-gray-200 shadow-sm p-2 flex items-center justify-center overflow-hidden">
-                  <img
-                    src="assets/company-logos/srf-linkedin.jpg"
-                    alt="SRF Limited logo"
-                    class="h-full w-full object-contain rounded-lg"
-                    loading="lazy">
-                </div>
-
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-emerald-100 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30">
-                          <span class="relative flex h-2 w-2">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                          </span>
-                          Current
-                        </span>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-100 dark:bg-purple-500/10 dark:text-purple-300 dark:border-purple-500/20">
-                          <i class="ri-calendar-line"></i>
-                          Apr 2026 - Present
-                        </span>
-                      </div>
-                      <h3 class="text-xl font-semibold text-gray-900 dark:text-white leading-tight">UI Engineer</h3>
-                      <p class="mt-1 text-sm sm:text-base font-medium text-gray-700 dark:text-gray-200">SRF Limited</p>
-                    </div>
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                <div class="flex items-start gap-4 sm:gap-5 min-w-0">
+                  <div
+                    class="shrink-0 h-16 w-16 rounded-2xl bg-white border border-gray-200 shadow-sm p-2 flex items-center justify-center overflow-hidden">
+                    <img src="assets/company-logos/srf-linkedin.jpg" alt="SRF Limited logo"
+                      class="h-full w-full object-contain rounded-lg" loading="lazy">
                   </div>
 
-                  <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-500 dark:text-gray-400">
-                    <p class="inline-flex items-center gap-1.5">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="text-xl font-semibold text-gray-900 dark:text-white leading-tight">UI Engineer</h3>
+                    </div>
+                    <p class="mt-1 font-medium text-gray-700 dark:text-gray-200">SRF Limited</p>
+                    <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
                       <i class="ri-map-pin-line text-purple-500"></i>
                       <span>Mount Road, Chennai</span>
                     </p>
-                    <p class="inline-flex items-center gap-1.5">
-                      <i class="ri-building-4-line text-purple-500"></i>
-                      <span>On-site</span>
-                    </p>
                   </div>
+                </div>
+
+                <div class="shrink-0 sm:text-right">
+                  <span class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                    <i class="ri-calendar-line text-purple-500"></i>
+                    Dec 2026 - Present
+                  </span>
                 </div>
               </div>
             </div>
 
             <!-- Card 2 -->
-            <div data-aos="fade-up" data-aos-delay="300" class="group relative overflow-hidden rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#111118] p-5 sm:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-500/10 hover:border-purple-300 dark:hover:border-purple-500/40">
-              <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5">
-                <div class="shrink-0 h-16 w-16 rounded-2xl bg-white border border-gray-200 shadow-sm p-2 flex items-center justify-center overflow-hidden">
-                  <img
-                    src="assets/company-logos/care2data-linkedin.jpg"
-                    alt="Care2Data logo"
-                    class="h-full w-full object-contain rounded-lg"
-                    loading="lazy">
-                </div>
-
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <div class="mb-2">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700 border border-gray-200 dark:bg-white/5 dark:text-gray-300 dark:border-gray-700">
-                          <i class="ri-calendar-line text-purple-500"></i>
-                          Dec 2025 - Apr 2026
-                        </span>
-                      </div>
-                      <h3 class="text-xl font-semibold text-gray-900 dark:text-white leading-tight">Frontend Engineer</h3>
-                      <p class="mt-1 text-sm sm:text-base font-medium text-gray-700 dark:text-gray-200">Care2Data Private Limited</p>
-                    </div>
+            <div data-aos="fade-up" data-aos-delay="300"
+              class="group relative overflow-hidden rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#111118] p-5 sm:p-6 shadow-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)] hover:border-purple-300 dark:hover:border-purple-500/40">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                <div class="flex items-start gap-4 sm:gap-5 min-w-0">
+                  <div
+                    class="shrink-0 h-16 w-16 rounded-2xl bg-white border border-gray-200 shadow-sm p-2 flex items-center justify-center overflow-hidden">
+                    <img src="assets/company-logos/care2data-linkedin.jpg" alt="Care2Data logo"
+                      class="h-full w-full object-contain rounded-lg" loading="lazy">
                   </div>
 
-                  <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-500 dark:text-gray-400">
-                    <p class="inline-flex items-center gap-1.5">
+                  <div class="min-w-0">
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white leading-tight">Frontend Engineer</h3>
+                    <p class="mt-1 font-medium text-gray-700 dark:text-gray-200">Care2Data Private Limited</p>
+                    <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
                       <i class="ri-map-pin-line text-purple-500"></i>
                       <span>RA Puram, Chennai</span>
                     </p>
                   </div>
                 </div>
+
+                <div class="shrink-0 sm:text-right">
+                  <span class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                    <i class="ri-calendar-line text-purple-500"></i>
+                    Dec 2025 - Apr 2026
+                  </span>
+                </div>
               </div>
             </div>
 
             <!-- Card 3 -->
-            <div data-aos="fade-up" data-aos-delay="400" class="group relative overflow-hidden rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#111118] p-5 sm:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-500/10 hover:border-purple-300 dark:hover:border-purple-500/40">
-              <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5">
-                <div class="shrink-0 h-16 w-16 rounded-2xl bg-white border border-gray-200 shadow-sm p-2 flex items-center justify-center overflow-hidden">
-                  <img
-                    src="assets/company-logos/careworx-linkedin.jpg"
-                    alt="Careworx logo"
-                    class="h-full w-full object-contain rounded-lg"
-                    loading="lazy">
-                </div>
-
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <div class="mb-2">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700 border border-gray-200 dark:bg-white/5 dark:text-gray-300 dark:border-gray-700">
-                          <i class="ri-calendar-line text-purple-500"></i>
-                          June 2022 - Aug 2025
-                        </span>
-                      </div>
-                      <h3 class="text-xl font-semibold text-gray-900 dark:text-white leading-tight">Software Developer</h3>
-                      <p class="mt-1 text-sm sm:text-base font-medium text-gray-700 dark:text-gray-200">Careworx Healthcare Private Limited</p>
-                    </div>
+            <div data-aos="fade-up" data-aos-delay="400"
+              class="group relative overflow-hidden rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#111118] p-5 sm:p-6 shadow-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)] hover:border-purple-300 dark:hover:border-purple-500/40">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                <div class="flex items-start gap-4 sm:gap-5 min-w-0">
+                  <div
+                    class="shrink-0 h-16 w-16 rounded-2xl bg-white border border-gray-200 shadow-sm p-2 flex items-center justify-center overflow-hidden">
+                    <img src="assets/company-logos/careworx-linkedin.jpg" alt="Careworx logo"
+                      class="h-full w-full object-contain rounded-lg" loading="lazy">
                   </div>
 
-                  <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-500 dark:text-gray-400">
-                    <p class="inline-flex items-center gap-1.5">
+                  <div class="min-w-0">
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white leading-tight">Software Developer</h3>
+                    <p class="mt-1 font-medium text-gray-700 dark:text-gray-200">Careworx Healthcare Private Limited</p>
+                    <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
                       <i class="ri-map-pin-line text-purple-500"></i>
                       <span>Ashok Nagar, Chennai</span>
                     </p>
                   </div>
                 </div>
+
+                <div class="shrink-0 sm:text-right">
+                  <span class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                    <i class="ri-calendar-line text-purple-500"></i>
+                    Jun 2022 - Aug 2025
+                  </span>
+                </div>
               </div>
             </div>
 
             <!-- Card 4 -->
-            <div data-aos="fade-up" data-aos-delay="500" class="group relative overflow-hidden rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#111118] p-5 sm:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-500/10 hover:border-purple-300 dark:hover:border-purple-500/40">
-              <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5">
-                <div class="shrink-0 h-16 w-16 rounded-2xl bg-white border border-gray-200 shadow-sm p-2 flex items-center justify-center overflow-hidden">
-                  <img
-                    src="assets/company-logos/scentric-linkedin.jpg"
-                    alt="Scentric Networks logo"
-                    class="h-full w-full object-contain rounded-lg"
-                    loading="lazy">
-                </div>
-
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <div class="mb-2">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700 border border-gray-200 dark:bg-white/5 dark:text-gray-300 dark:border-gray-700">
-                          <i class="ri-calendar-line text-purple-500"></i>
-                          January 2022 - June 2022
-                        </span>
-                      </div>
-                      <h3 class="text-xl font-semibold text-gray-900 dark:text-white leading-tight">Software Developer</h3>
-                      <p class="mt-1 text-sm sm:text-base font-medium text-gray-700 dark:text-gray-200">Scentric Networks Private Limited</p>
-                    </div>
+            <div data-aos="fade-up" data-aos-delay="500"
+              class="group relative overflow-hidden rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#111118] p-5 sm:p-6 shadow-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)] hover:border-purple-300 dark:hover:border-purple-500/40">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                <div class="flex items-start gap-4 sm:gap-5 min-w-0">
+                  <div
+                    class="shrink-0 h-16 w-16 rounded-2xl bg-white border border-gray-200 shadow-sm p-2 flex items-center justify-center overflow-hidden">
+                    <img src="assets/company-logos/scentric-linkedin.jpg" alt="Scentric Networks logo"
+                      class="h-full w-full object-contain rounded-lg" loading="lazy">
                   </div>
 
-                  <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-500 dark:text-gray-400">
-                    <p class="inline-flex items-center gap-1.5">
+                  <div class="min-w-0">
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white leading-tight">Software Developer</h3>
+                    <p class="mt-1 font-medium text-gray-700 dark:text-gray-200">Scentric Networks Private Limited</p>
+                    <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
                       <i class="ri-map-pin-line text-purple-500"></i>
                       <span>Anna Nagar, Chennai</span>
                     </p>
                   </div>
+                </div>
+
+                <div class="shrink-0 sm:text-right">
+                  <span class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                    <i class="ri-calendar-line text-purple-500"></i>
+                    Jan 2022 - June 2022
+                  </span>
                 </div>
               </div>
             </div>
@@ -818,104 +796,98 @@
             </span>
           </h2>
 
-          <div class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
 
             <!-- Card 1 -->
-            <div data-aos="fade-up" data-aos-delay="600" class="p-6 rounded-3xl border
+            <div data-aos="fade-up" data-aos-delay="600" class="p-5 sm:p-6 rounded-3xl border
                  bg-gray-50 dark:bg-[#111118]
                  border-gray-200 dark:border-gray-800
-                 transition-all duration-300
-                 hover:border-purple-500
-                 hover:shadow-lg hover:shadow-purple-500/20">
+                 transition-all duration-500 ease-out
+                 hover:-translate-y-1.5 hover:border-purple-300 dark:hover:border-purple-500/40
+                 hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)]">
 
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold mb-3
-                             bg-purple-50 text-purple-700 border border-purple-100
-                             dark:bg-purple-500/10 dark:text-purple-300 dark:border-purple-500/20">
-                <i class="ri-calendar-line"></i>
-                2018 - 2021
-              </span>
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                <div class="min-w-0">
+                  <h3 class="text-xl font-semibold text-gray-900 dark:text-white leading-tight">
+                    B.Sc Data Science
+                    <span class="text-xs text-gray-500 dark:text-gray-400">(CGPA - 7.95)</span>
+                  </h3>
+                  <p class="mt-1 font-medium text-gray-700 dark:text-gray-200">Nehru Memorial College</p>
+                  <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
+                    <i class="ri-map-pin-line text-purple-500"></i>
+                    <span>Puthanampatti, Tiruchirappalli</span>
+                  </p>
+                </div>
 
-              <h3 class="text-xl font-semibold mb-1">
-                B.Sc Data Science
-                <span class="text-xs text-gray-500 dark:text-gray-400">
-                  (CGPA - 7.95)
-                </span>
-              </h3>
-
-              <p class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                Nehru Memorial College
-              </p>
-
-              <p class="flex items-center gap-1 text-sm text-gray-500 mt-1">
-                <i class="ri-map-pin-line"></i>
-                Puthanampatti, Tiruchirappalli
-              </p>
+                <div class="shrink-0 sm:text-right">
+                  <span class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                    <i class="ri-calendar-line text-purple-500"></i>
+                    2018 - 2021
+                  </span>
+                </div>
+              </div>
 
             </div>
 
             <!-- Card 2 -->
-            <div data-aos="fade-up" data-aos-delay="700" class="p-6 rounded-3xl border
+            <div data-aos="fade-up" data-aos-delay="700" class="p-5 sm:p-6 rounded-3xl border
                  bg-gray-50 dark:bg-[#111118]
                  border-gray-200 dark:border-gray-800
-                 transition-all duration-300
-                 hover:border-purple-500
-                 hover:shadow-lg hover:shadow-purple-500/20">
+                 transition-all duration-500 ease-out
+                 hover:-translate-y-1.5 hover:border-purple-300 dark:hover:border-purple-500/40
+                 hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)]">
 
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold mb-3
-                             bg-purple-50 text-purple-700 border border-purple-100
-                             dark:bg-purple-500/10 dark:text-purple-300 dark:border-purple-500/20">
-                <i class="ri-calendar-line"></i>
-                2017 - 2018
-              </span>
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                <div class="min-w-0">
+                  <h3 class="text-xl font-semibold text-gray-900 dark:text-white leading-tight">
+                    12th Standard
+                    <span class="text-xs text-gray-500 dark:text-gray-400">(75.7%)</span>
+                  </h3>
+                  <p class="mt-1 font-medium text-gray-700 dark:text-gray-200">Government Higher Secondary School</p>
+                  <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
+                    <i class="ri-map-pin-line text-purple-500"></i>
+                    <span>Moovanur, Tiruchirappalli</span>
+                  </p>
+                </div>
 
-              <h3 class="text-xl font-semibold mb-1">
-                12th Standard
-                <span class="text-xs text-gray-500 dark:text-gray-400">
-                  (75.7%)
-                </span>
-              </h3>
-
-              <p class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                Government Higher Secondary School
-              </p>
-
-              <p class="flex items-center gap-1 text-sm text-gray-500 mt-1">
-                <i class="ri-map-pin-line"></i>
-                Moovanur, Tiruchirappalli
-              </p>
+                <div class="shrink-0 sm:text-right">
+                  <span class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                    <i class="ri-calendar-line text-purple-500"></i>
+                    2017 - 2018
+                  </span>
+                </div>
+              </div>
 
             </div>
 
             <!-- Card 3 -->
-            <div data-aos="fade-up" data-aos-delay="800" class="p-6 rounded-3xl border
+            <div data-aos="fade-up" data-aos-delay="800" class="p-5 sm:p-6 rounded-3xl border
                  bg-gray-50 dark:bg-[#111118]
                  border-gray-200 dark:border-gray-800
-                 transition-all duration-300
-                 hover:border-purple-500
-                 hover:shadow-lg hover:shadow-purple-500/20">
+                 transition-all duration-500 ease-out
+                 hover:-translate-y-1.5 hover:border-purple-300 dark:hover:border-purple-500/40
+                 hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)]">
 
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold mb-3
-                             bg-purple-50 text-purple-700 border border-purple-100
-                             dark:bg-purple-500/10 dark:text-purple-300 dark:border-purple-500/20">
-                <i class="ri-calendar-line"></i>
-                2015 - 2016
-              </span>
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                <div class="min-w-0">
+                  <h3 class="text-xl font-semibold text-gray-900 dark:text-white leading-tight">
+                    10th Standard
+                    <span class="text-xs text-gray-500 dark:text-gray-400">(89.6%)</span>
+                  </h3>
+                  <p class="mt-1 font-medium text-gray-700 dark:text-gray-200">Government Higher Secondary School</p>
+                  <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
+                    <i class="ri-map-pin-line text-purple-500"></i>
+                    <span>Moovanur, Tiruchirappalli</span>
+                  </p>
+                </div>
 
-              <h3 class="text-xl font-semibold mb-1">
-                10th Standard
-                <span class="text-xs text-gray-500 dark:text-gray-400">
-                  (89.6%)
-                </span>
-              </h3>
-
-              <p class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                Government Higher Secondary School
-              </p>
-
-              <p class="flex items-center gap-1 text-sm text-gray-500 mt-1">
-                <i class="ri-map-pin-line"></i>
-                Moovanur, Tiruchirappalli
-              </p>
+                <div class="shrink-0 sm:text-right">
+                  <span class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                    <i class="ri-calendar-line text-purple-500"></i>
+                    2015 - 2016
+                  </span>
+                </div>
+              </div>
 
             </div>
 
@@ -930,12 +902,6 @@
     <section id="certifications" class="relative py-20 px-6 transition-colors duration-300
         bg-gradient-to-b from-gray-50 to-white
        dark:from-black dark:to-black overflow-hidden">
-
-      <!-- Background Glow -->
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] 
-            bg-purple-500/10 dark:bg-purple-600/20 
-            blur-[140px] rounded-full opacity-40">
-      </div>
 
       <div class="relative max-w-4xl xl:max-w-6xl mx-auto">
 
@@ -956,223 +922,155 @@
         </div>
 
         <!-- Grid -->
-        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-
-          <!-- CARD 1 -->
-          <div class="group relative rounded-3xl overflow-hidden
-                bg-white dark:bg-white/[0.03]
-                border border-gray-200 dark:border-white/10
-                shadow-sm dark:shadow-none
-                transition-all duration-300 ease-out
-                hover:-translate-y-1.5 hover:border-purple-400/60 dark:hover:border-purple-500/50
-                hover:shadow-xl hover:shadow-purple-500/10" data-aos="zoom-in-up" data-aos-delay="100"
-            data-aos-duration="1000">
-
-            <div class="overflow-hidden">
-              <img src="assets/certifications/AESHHWBK.jpg" alt="Ecommerce Website with HTML & CSS" class="w-full h-52 object-cover
-                    group-hover:scale-110 transition duration-500">
-            </div>
-
-            <div class="p-6">
-              <h3 class="text-base font-semibold
-                   text-gray-900 dark:text-white
-                   group-hover:text-purple-600 dark:group-hover:text-purple-400 transition lg:h-12">
-                Ecommerce Website with HTML & CSS
-              </h3>
-
-              <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                Issued by — Great Learning
-              </p>
-
-              <div class="mt-5 flex gap-3">
-                <a href="assets/certifications/AESHHWBK.jpg" target="_blank" class="flex-1 text-center text-xs font-semibold py-2.5 rounded-lg
-                    bg-purple-600 hover:bg-purple-500
-                    text-white transition">
-                  View
-                </a>
-
-                <a href="assets/certifications/AESHHWBK.jpg" download class="flex-1 text-center text-xs font-semibold py-2.5 rounded-lg
-                    border border-gray-200 dark:border-white/10
-                    text-gray-700 dark:text-gray-300
-                    hover:border-purple-500 hover:text-purple-600 dark:hover:text-purple-400 transition">
-                  Download
-                </a>
-              </div>
-            </div>
+        <!-- Certifications Carousel -->
+        <div data-aos="fade-up" data-aos-delay="100">
+          <div class="flex justify-end gap-3 mb-4">
+            <button type="button" (click)="scrollCertifications('prev')" [disabled]="!canScrollCertsPrev" aria-label="Previous certification"
+              class="h-11 w-11 rounded-full border border-gray-200 dark:border-gray-700 bg-white/90 dark:bg-[#171923]/90 text-gray-700 dark:text-gray-200 shadow-md backdrop-blur flex items-center justify-center transition-all duration-300 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:text-gray-700 dark:disabled:hover:border-gray-700 dark:disabled:hover:text-gray-200">
+              <i class="ri-arrow-left-s-line text-2xl"></i>
+            </button>
+            <button type="button" (click)="scrollCertifications('next')" [disabled]="!canScrollCertsNext" aria-label="Next certification"
+              class="h-11 w-11 rounded-full border border-gray-200 dark:border-gray-700 bg-white/90 dark:bg-[#171923]/90 text-gray-700 dark:text-gray-200 shadow-md backdrop-blur flex items-center justify-center transition-all duration-300 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:text-gray-700 dark:disabled:hover:border-gray-700 dark:disabled:hover:text-gray-200">
+              <i class="ri-arrow-right-s-line text-2xl"></i>
+            </button>
           </div>
 
-          <!-- CARD 2 -->
-          <div class="group relative rounded-3xl overflow-hidden
-                bg-white dark:bg-white/[0.03]
-                border border-gray-200 dark:border-white/10
-                shadow-sm dark:shadow-none
-                transition-all duration-300 ease-out
-                hover:-translate-y-1.5 hover:border-purple-400/60 dark:hover:border-purple-500/50
-                hover:shadow-xl hover:shadow-purple-500/10" data-aos="zoom-in-up" data-aos-delay="200"
-            data-aos-duration="1000">
+          <div class="relative">
+            <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-16 bg-gradient-to-r from-gray-50 dark:from-[#0f1117] to-transparent transition-opacity duration-300"
+              [class.opacity-0]="!canScrollCertsPrev" [class.opacity-100]="canScrollCertsPrev"></div>
+            <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-16 bg-gradient-to-l from-white dark:from-black to-transparent transition-opacity duration-300"
+              [class.opacity-0]="!canScrollCertsNext" [class.opacity-100]="canScrollCertsNext"></div>
 
-            <div class="overflow-hidden">
-              <img src="assets/certifications/CHKQXPLY.jpg" alt="End-to-End MySQL: Schema to Subqueries" class="w-full h-52 object-cover
-                    group-hover:scale-110 transition duration-500">
-            </div>
+            <div #certificationsScroller (scroll)="onCertificationsScroll()"
+              class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory px-1 py-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
 
-            <div class="p-6">
-              <h3 class="text-base font-semibold
-                   text-gray-900 dark:text-white
-                   group-hover:text-purple-600 dark:group-hover:text-purple-400 transition lg:h-12">
-                End-to-End MySQL: Schema to Subqueries
-              </h3>
-
-              <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                Issued by — Great Learning
-              </p>
-
-              <div class="mt-5 flex gap-3">
-                <a href="assets/certifications/CHKQXPLY.jpg" target="_blank" class="flex-1 text-center text-xs font-semibold py-2.5 rounded-lg
-                    bg-purple-600 hover:bg-purple-500
-                    text-white transition">
-                  View
-                </a>
-
-                <a href="assets/certifications/CHKQXPLY.jpg" download class="flex-1 text-center text-xs font-semibold py-2.5 rounded-lg
-                    border border-gray-200 dark:border-white/10
-                    text-gray-700 dark:text-gray-300
-                    hover:border-purple-500 hover:text-purple-600 dark:hover:text-purple-400 transition">
-                  Download
-                </a>
+              <!-- CARD 1 -->
+              <div data-cert-card class="group relative rounded-3xl p-px
+                    bg-gradient-to-br from-gray-200 to-gray-100
+                    dark:from-white/15 dark:to-white/[0.03]
+                    hover:from-purple-500/70 hover:to-indigo-500/70
+                    transition-all duration-500 ease-out hover:-translate-y-2
+                    shadow-none hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.18)]
+                    dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)]
+                    snap-start shrink-0 w-[86%] sm:w-[72%] lg:w-[46%] xl:w-[32%]">
+                <div class="h-full flex flex-col overflow-hidden rounded-[23px] bg-white dark:bg-[#0f1117]">
+                  <div class="relative h-[220px] overflow-hidden bg-gray-100 dark:bg-white/5">
+                    <img src="assets/certifications/AESHHWBK.jpg" alt="Ecommerce Website with HTML & CSS" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                  </div>
+                  <div class="p-5 flex flex-col flex-1">
+                    <p class="text-[11px] font-semibold tracking-widest uppercase text-purple-500 dark:text-purple-400 mb-2">Great Learning</p>
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-1 leading-snug">Ecommerce Website with HTML &amp; CSS</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mb-5">Professional certification</p>
+                    <div class="mt-auto pt-4 border-t border-gray-200 dark:border-white/10 flex gap-3">
+                      <a href="assets/certifications/AESHHWBK.jpg" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:shadow-lg hover:shadow-purple-500/30 transition-all duration-300">View <i class="ri-external-link-line"></i></a>
+                      <a href="assets/certifications/AESHHWBK.jpg" download class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg border border-gray-300 dark:border-white/20 text-gray-700 dark:text-gray-200 hover:border-purple-500 hover:text-purple-600 transition-all duration-300">Download <i class="ri-download-2-line"></i></a>
+                    </div>
+                  </div>
+                </div>
               </div>
+
+              <!-- CARD 2 -->
+              <div data-cert-card class="group relative rounded-3xl p-px
+                    bg-gradient-to-br from-gray-200 to-gray-100
+                    dark:from-white/15 dark:to-white/[0.03]
+                    hover:from-purple-500/70 hover:to-indigo-500/70
+                    transition-all duration-500 ease-out hover:-translate-y-2
+                    shadow-none hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.18)]
+                    dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)]
+                    snap-start shrink-0 w-[86%] sm:w-[72%] lg:w-[46%] xl:w-[32%]">
+                <div class="h-full flex flex-col overflow-hidden rounded-[23px] bg-white dark:bg-[#0f1117]">
+                  <div class="relative h-[220px] overflow-hidden bg-gray-100 dark:bg-white/5">
+                    <img src="assets/certifications/CHKQXPLY.jpg" alt="End-to-End MySQL: Schema to Subqueries" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                  </div>
+                  <div class="p-5 flex flex-col flex-1">
+                    <p class="text-[11px] font-semibold tracking-widest uppercase text-purple-500 dark:text-purple-400 mb-2">Great Learning</p>
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-1 leading-snug">End-to-End MySQL: Schema to Subqueries</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mb-5">Professional certification</p>
+                    <div class="mt-auto pt-4 border-t border-gray-200 dark:border-white/10 flex gap-3">
+                      <a href="assets/certifications/CHKQXPLY.jpg" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:shadow-lg hover:shadow-purple-500/30 transition-all duration-300">View <i class="ri-external-link-line"></i></a>
+                      <a href="assets/certifications/CHKQXPLY.jpg" download class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg border border-gray-300 dark:border-white/20 text-gray-700 dark:text-gray-200 hover:border-purple-500 hover:text-purple-600 transition-all duration-300">Download <i class="ri-download-2-line"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CARD 3 -->
+              <div data-cert-card class="group relative rounded-3xl p-px
+                    bg-gradient-to-br from-gray-200 to-gray-100
+                    dark:from-white/15 dark:to-white/[0.03]
+                    hover:from-purple-500/70 hover:to-indigo-500/70
+                    transition-all duration-500 ease-out hover:-translate-y-2
+                    shadow-none hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.18)]
+                    dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)]
+                    snap-start shrink-0 w-[86%] sm:w-[72%] lg:w-[46%] xl:w-[32%]">
+                <div class="h-full flex flex-col overflow-hidden rounded-[23px] bg-white dark:bg-[#0f1117]">
+                  <div class="relative h-[220px] overflow-hidden bg-gray-100 dark:bg-white/5">
+                    <img src="assets/certifications/LDRJWEGT.jpg" alt="Front End Development - HTML" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                  </div>
+                  <div class="p-5 flex flex-col flex-1">
+                    <p class="text-[11px] font-semibold tracking-widest uppercase text-purple-500 dark:text-purple-400 mb-2">Great Learning</p>
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-1 leading-snug">Front End Development - HTML</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mb-5">Professional certification</p>
+                    <div class="mt-auto pt-4 border-t border-gray-200 dark:border-white/10 flex gap-3">
+                      <a href="assets/certifications/LDRJWEGT.jpg" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:shadow-lg hover:shadow-purple-500/30 transition-all duration-300">View <i class="ri-external-link-line"></i></a>
+                      <a href="assets/certifications/LDRJWEGT.jpg" download class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg border border-gray-300 dark:border-white/20 text-gray-700 dark:text-gray-200 hover:border-purple-500 hover:text-purple-600 transition-all duration-300">Download <i class="ri-download-2-line"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CARD 4 -->
+              <div data-cert-card class="group relative rounded-3xl p-px
+                    bg-gradient-to-br from-gray-200 to-gray-100
+                    dark:from-white/15 dark:to-white/[0.03]
+                    hover:from-purple-500/70 hover:to-indigo-500/70
+                    transition-all duration-500 ease-out hover:-translate-y-2
+                    shadow-none hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.18)]
+                    dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)]
+                    snap-start shrink-0 w-[86%] sm:w-[72%] lg:w-[46%] xl:w-[32%]">
+                <div class="h-full flex flex-col overflow-hidden rounded-[23px] bg-white dark:bg-[#0f1117]">
+                  <div class="relative h-[220px] overflow-hidden bg-gray-100 dark:bg-white/5">
+                    <img src="assets/certifications/KDMBNTDH.jpg" alt="Front End Development - CSS" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                  </div>
+                  <div class="p-5 flex flex-col flex-1">
+                    <p class="text-[11px] font-semibold tracking-widest uppercase text-purple-500 dark:text-purple-400 mb-2">Great Learning</p>
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-1 leading-snug">Front End Development - CSS</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mb-5">Professional certification</p>
+                    <div class="mt-auto pt-4 border-t border-gray-200 dark:border-white/10 flex gap-3">
+                      <a href="assets/certifications/KDMBNTDH.jpg" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:shadow-lg hover:shadow-purple-500/30 transition-all duration-300">View <i class="ri-external-link-line"></i></a>
+                      <a href="assets/certifications/KDMBNTDH.jpg" download class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg border border-gray-300 dark:border-white/20 text-gray-700 dark:text-gray-200 hover:border-purple-500 hover:text-purple-600 transition-all duration-300">Download <i class="ri-download-2-line"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CARD 5 -->
+              <div data-cert-card class="group relative rounded-3xl p-px
+                    bg-gradient-to-br from-gray-200 to-gray-100
+                    dark:from-white/15 dark:to-white/[0.03]
+                    hover:from-purple-500/70 hover:to-indigo-500/70
+                    transition-all duration-500 ease-out hover:-translate-y-2
+                    shadow-none hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.18)]
+                    dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)]
+                    snap-start shrink-0 w-[86%] sm:w-[72%] lg:w-[46%] xl:w-[32%]">
+                <div class="h-full flex flex-col overflow-hidden rounded-[23px] bg-white dark:bg-[#0f1117]">
+                  <div class="relative h-[220px] overflow-hidden bg-gray-100 dark:bg-white/5">
+                    <img src="assets/certifications/QLQJLLRK.jpg" alt="Excel for Beginners" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                  </div>
+                  <div class="p-5 flex flex-col flex-1">
+                    <p class="text-[11px] font-semibold tracking-widest uppercase text-purple-500 dark:text-purple-400 mb-2">Great Learning</p>
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-1 leading-snug">Excel for Beginners</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mb-5">Professional certification</p>
+                    <div class="mt-auto pt-4 border-t border-gray-200 dark:border-white/10 flex gap-3">
+                      <a href="assets/certifications/QLQJLLRK.jpg" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:shadow-lg hover:shadow-purple-500/30 transition-all duration-300">View <i class="ri-external-link-line"></i></a>
+                      <a href="assets/certifications/QLQJLLRK.jpg" download class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg border border-gray-300 dark:border-white/20 text-gray-700 dark:text-gray-200 hover:border-purple-500 hover:text-purple-600 transition-all duration-300">Download <i class="ri-download-2-line"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
-
-          <!-- CARD 3 -->
-          <div class="group relative rounded-3xl overflow-hidden
-                bg-white dark:bg-white/[0.03]
-                border border-gray-200 dark:border-white/10
-                shadow-sm dark:shadow-none
-                transition-all duration-300 ease-out
-                hover:-translate-y-1.5 hover:border-purple-400/60 dark:hover:border-purple-500/50
-                hover:shadow-xl hover:shadow-purple-500/10" data-aos="zoom-in-up" data-aos-delay="300"
-            data-aos-duration="1000">
-
-            <div class="overflow-hidden">
-              <img src="assets/certifications/LDRJWEGT.jpg" alt="Front End Development – HTML" class="w-full h-52 object-cover
-                    group-hover:scale-110 transition duration-500">
-            </div>
-
-            <div class="p-6">
-              <h3 class="text-base font-semibold
-                   text-gray-900 dark:text-white
-                   group-hover:text-purple-600 dark:group-hover:text-purple-400 transition lg:h-12">
-                Front End Development – HTML
-              </h3>
-
-              <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                Issued by — Great Learning
-              </p>
-
-              <div class="mt-5 flex gap-3">
-                <a href="assets/certifications/LDRJWEGT.jpg" target="_blank" class="flex-1 text-center text-xs font-semibold py-2.5 rounded-lg
-                    bg-purple-600 hover:bg-purple-500
-                    text-white transition">
-                  View
-                </a>
-
-                <a href="assets/certifications/LDRJWEGT.jpg" download class="flex-1 text-center text-xs font-semibold py-2.5 rounded-lg
-                    border border-gray-200 dark:border-white/10
-                    text-gray-700 dark:text-gray-300
-                    hover:border-purple-500 hover:text-purple-600 dark:hover:text-purple-400 transition">
-                  Download
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- CARD 4 -->
-          <div class="group relative rounded-3xl overflow-hidden
-                bg-white dark:bg-white/[0.03]
-                border border-gray-200 dark:border-white/10
-                shadow-sm dark:shadow-none
-                transition-all duration-300 ease-out
-                hover:-translate-y-1.5 hover:border-purple-400/60 dark:hover:border-purple-500/50
-                hover:shadow-xl hover:shadow-purple-500/10" data-aos="zoom-in-up" data-aos-delay="400"
-            data-aos-duration="1000">
-
-            <div class="overflow-hidden">
-              <img src="assets/certifications/KDMBNTDH.jpg" alt="Front End Development – CSS" class="w-full h-52 object-cover
-                    group-hover:scale-110 transition duration-500">
-            </div>
-
-            <div class="p-6">
-              <h3 class="text-base font-semibold
-                   text-gray-900 dark:text-white
-                   group-hover:text-purple-600 dark:group-hover:text-purple-400 transition lg:h-12">
-                Front End Development – CSS
-              </h3>
-
-              <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                Issued by — Great Learning
-              </p>
-
-              <div class="mt-5 flex gap-3">
-                <a href="assets/certifications/KDMBNTDH.jpg" target="_blank" class="flex-1 text-center text-xs font-semibold py-2.5 rounded-lg
-                    bg-purple-600 hover:bg-purple-500
-                    text-white transition">
-                  View
-                </a>
-
-                <a href="assets/certifications/KDMBNTDH.jpg" download class="flex-1 text-center text-xs font-semibold py-2.5 rounded-lg
-                    border border-gray-200 dark:border-white/10
-                    text-gray-700 dark:text-gray-300
-                    hover:border-purple-500 hover:text-purple-600 dark:hover:text-purple-400 transition">
-                  Download
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- CARD 5 -->
-          <div class="group relative rounded-3xl overflow-hidden
-                bg-white dark:bg-white/[0.03]
-                border border-gray-200 dark:border-white/10
-                shadow-sm dark:shadow-none
-                transition-all duration-300 ease-out
-                hover:-translate-y-1.5 hover:border-purple-400/60 dark:hover:border-purple-500/50
-                hover:shadow-xl hover:shadow-purple-500/10" data-aos="zoom-in-up" data-aos-delay="500"
-            data-aos-duration="1000">
-
-            <div class="overflow-hidden">
-              <img src="assets/certifications/QLQJLLRK.jpg" alt="Excel for Beginners" class="w-full h-52 object-cover
-                    group-hover:scale-110 transition duration-500">
-            </div>
-
-            <div class="p-6">
-              <h3 class="text-base font-semibold
-                   text-gray-900 dark:text-white
-                   group-hover:text-purple-600 dark:group-hover:text-purple-400 transition lg:h-12">
-                Excel for Beginners
-              </h3>
-
-              <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                Issued by — Great Learning
-              </p>
-
-              <div class="mt-5 flex gap-3">
-                <a href="assets/certifications/QLQJLLRK.jpg" target="_blank" class="flex-1 text-center text-xs font-semibold py-2.5 rounded-lg
-                    bg-purple-600 hover:bg-purple-500
-                    text-white transition">
-                  View
-                </a>
-
-                <a href="assets/certifications/QLQJLLRK.jpg" download class="flex-1 text-center text-xs font-semibold py-2.5 rounded-lg
-                    border border-gray-200 dark:border-white/10
-                    text-gray-700 dark:text-gray-300
-                    hover:border-purple-500 hover:text-purple-600 dark:hover:text-purple-400 transition">
-                  Download
-                </a>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
@@ -1210,13 +1108,13 @@
                    bg-gradient-to-r 
                    from-purple-600 to-pink-500
                    dark:from-purple-400 dark:to-pink-500">
-                Let’s Connect!
+                Letâ€™s Connect!
               </span>
             </h2>
 
             <p class="text-gray-600 dark:text-gray-400 mb-8 text-sm">
               I design and build modern Angular & Ionic applications.
-              Let’s create something amazing together.
+              Letâ€™s create something amazing together.
             </p>
 
             <form class="space-y-6" [formGroup]="emailForm" (ngSubmit)="emailSubmit()">
