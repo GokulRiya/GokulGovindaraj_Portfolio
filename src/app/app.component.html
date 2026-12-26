@@ -102,10 +102,11 @@
       <div class="relative z-10 px-6 flex flex-col items-center">
 
         <!-- Profile Image -->
-        <img src="assets/profile.webp" class="w-56 md:w-72 rounded-3xl
-             shadow-xl dark:shadow-[0_0_60px_rgba(168,85,247,0.5)]
-             hover:scale-105 transition duration-500" alt="Gokul Govindaraj - Angular and Ionic Developer"
-          data-aos="zoom-in">
+        <div data-aos="zoom-in">
+          <img src="assets/profile.webp" class="w-56 md:w-72 rounded-3xl
+               shadow-xl dark:shadow-[0_0_60px_rgba(168,85,247,0.5)]
+               hover:scale-105 transition duration-500" alt="Gokul Govindaraj - Angular and Ionic Developer">
+        </div>
 
         <!-- Name -->
         <h1 class="text-5xl md:text-7xl font-extrabold mt-8 tracking-tight" data-aos="fade-up">
@@ -260,7 +261,7 @@
     bg-white text-gray-900 dark:bg-black dark:text-white">
 
       <!-- Section Header -->
-      <div class="relative max-w-4xl mx-auto text-center mb-16" data-aos="fade-up" data-aos-duration="1000">
+      <div class="relative max-w-4xl mx-auto text-center mb-16" data-aos="fade-up">
         <p
           class="text-xs md:text-sm font-semibold tracking-[0.2em] text-purple-500 dark:text-purple-400 mb-3 uppercase">
           Selected Projects
@@ -292,19 +293,13 @@
           </button>
         </div>
 
-        <div class="relative">
-          <div
-            class="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-16 bg-gradient-to-r from-white dark:from-black to-transparent transition-opacity duration-300"
-            [class.opacity-0]="!canScrollWorksPrev" [class.opacity-100]="canScrollWorksPrev"></div>
-          <div
-            class="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-16 bg-gradient-to-l from-white dark:from-black to-transparent transition-opacity duration-300"
-            [class.opacity-0]="!canScrollWorksNext" [class.opacity-100]="canScrollWorksNext"></div>
-
+        <div>
           <div #worksScroller (scroll)="onWorksScroll()"
-            class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory px-1 py-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            class="carousel-edge-mask flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory px-1 py-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+            [class.fade-left]="canScrollWorksPrev" [class.fade-right]="canScrollWorksNext">
 
-            <div *ngFor="let work of works; let i = index" data-work-card data-aos="fade-up"
-              [attr.data-aos-delay]="i * 80" class="group relative rounded-3xl p-px cursor-pointer
+            <div *ngFor="let work of works; let i = index" data-work-card
+              class="group relative rounded-3xl p-px cursor-pointer
                   bg-gradient-to-br from-gray-200 to-gray-100
                   dark:from-white/15 dark:to-white/[0.03]
                   hover:from-purple-500/70 hover:to-indigo-500/70
@@ -424,36 +419,30 @@
             </button>
           </div>
 
-          <div class="relative">
-            <div
-              class="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-16 bg-gradient-to-r from-gray-50 dark:from-[#0f1117] to-transparent transition-opacity duration-300"
-              [class.opacity-0]="!canScrollProjectsPrev" [class.opacity-100]="canScrollProjectsPrev"></div>
-            <div
-              class="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-16 bg-gradient-to-l from-white dark:from-black to-transparent transition-opacity duration-300"
-              [class.opacity-0]="!canScrollProjectsNext" [class.opacity-100]="canScrollProjectsNext"></div>
-
+          <div>
             <div #projectsScroller (scroll)="onProjectsScroll()"
-              class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory px-1 py-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+              class="carousel-edge-mask flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory px-1 py-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+              [class.fade-left]="canScrollProjectsPrev" [class.fade-right]="canScrollProjectsNext">
 
-              <div *ngFor="let car of projects; let i = index" data-project-card data-aos="zoom-in-up"
-                [attr.data-aos-delay]="i * 80" class="group relative rounded-3xl p-px
+              <div *ngFor="let car of projects; let i = index" data-project-card
+                class="group relative rounded-3xl p-px
                     bg-gradient-to-br from-gray-200 to-gray-100
                     dark:from-white/15 dark:to-white/[0.03]
                     hover:from-purple-500/70 hover:to-indigo-500/70
                     transition-all duration-500 ease-out hover:-translate-y-2
                     shadow-none hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.18)]
                     dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)]
-                    snap-start shrink-0 w-[86%] sm:w-[72%] lg:w-[46%] xl:w-[38%]">
+                    snap-start shrink-0 w-[88%] sm:w-[68%] md:w-[52%] lg:w-[48%] xl:w-[40%]">
 
                 <div
-                  class="h-full flex flex-col overflow-hidden rounded-[23px] bg-white dark:bg-[#0f1117] min-h-[470px]">
+                  class="h-full flex flex-col overflow-hidden rounded-[23px] bg-white dark:bg-[#0f1117]">
 
                   <!-- Image -->
-                  <div class="relative h-[220px] overflow-hidden flex items-center justify-center
+                  <div class="relative h-[165px] sm:h-[185px] overflow-hidden flex items-center justify-center
               bg-gradient-to-br from-purple-50 to-indigo-50
               dark:from-purple-500/10 dark:to-indigo-500/10">
-                    <img [src]="car.image" [alt]="car.name" loading="lazy" decoding="async" width="193" height="193"
-                      class="object-contain drop-shadow-xl
+                    <img [src]="car.image" [alt]="car.name" loading="lazy" decoding="async" width="170" height="170"
+                      class="h-[145px] w-[145px] sm:h-[165px] sm:w-[165px] object-contain drop-shadow-xl
                 transition-transform duration-700 group-hover:scale-110" />
 
                     <!-- Project number -->
@@ -472,7 +461,7 @@
                   </div>
 
                   <!-- Content -->
-                  <div class="flex flex-col flex-1 p-6">
+                  <div class="flex flex-col flex-1 p-4 sm:p-5">
 
                     <p
                       class="text-[11px] font-semibold tracking-widest uppercase text-purple-500 dark:text-purple-400 mb-2">
@@ -484,12 +473,12 @@
                       {{ car.name }}
                     </h3>
 
-                    <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-400 mb-4 line-clamp-3"
+                    <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-400 mb-4 line-clamp-2 sm:line-clamp-3"
                       title="{{ car.description }}">
                       {{ car.description }}
                     </p>
 
-                    <div class="flex flex-wrap gap-2 mb-5">
+                    <div class="flex flex-wrap gap-2 mb-4">
                       <span *ngFor="let t of car.tech" class="px-3 py-1 rounded-full text-[11px] font-medium
                  bg-purple-50 text-purple-700 border border-purple-100
                  dark:bg-purple-500/10 dark:text-purple-300 dark:border-purple-500/20">
@@ -498,7 +487,7 @@
                     </div>
 
                     <div
-                      class="mt-auto pt-4 border-t border-gray-200 dark:border-white/10 flex flex-wrap items-center gap-3">
+                      class="mt-auto pt-3 border-t border-gray-200 dark:border-white/10 flex flex-wrap items-center gap-3">
 
                       <a *ngIf="car.link" [href]="car.link" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg
               bg-gradient-to-r from-purple-600 to-indigo-600 text-white
@@ -585,20 +574,13 @@
             </button>
           </div>
 
-          <div class="relative">
-            <!-- Edge fades to hint prev/next cards -->
-            <div
-              class="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-16 bg-gradient-to-r from-gray-100 dark:from-[#0f1117] to-transparent transition-opacity duration-300"
-              [class.opacity-0]="!canScrollTechPrev" [class.opacity-100]="canScrollTechPrev"></div>
-            <div
-              class="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-16 bg-gradient-to-l from-gray-100 dark:from-[#0f1117] to-transparent transition-opacity duration-300"
-              [class.opacity-0]="!canScrollTechNext" [class.opacity-100]="canScrollTechNext"></div>
-
+          <div>
             <div #techStackScroller (scroll)="onTechStackScroll()"
-              class="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory px-1 py-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+              class="carousel-edge-mask flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory px-1 py-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+              [class.fade-left]="canScrollTechPrev" [class.fade-right]="canScrollTechNext">
 
-              <div *ngFor="let feature of features; let i = index" data-tech-card data-aos="zoom-in-up"
-                [attr.data-aos-delay]="i * 50" class="group relative overflow-hidden rounded-3xl p-6 min-h-[220px]
+              <div *ngFor="let feature of features; let i = index" data-tech-card
+                class="group relative overflow-hidden rounded-3xl p-6 min-h-[220px]
                     bg-gradient-to-br text-white
                     shadow-none transition-all duration-500 ease-out
                     hover:-translate-y-2 cursor-pointer
@@ -642,139 +624,128 @@
         <!-- ================= EXPERIENCE ================= -->
         <div>
 
-          <h2 data-aos="fade-up" data-aos-delay="100" class="text-3xl md:text-4xl font-bold mb-4">
-            <span
-              class="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 dark:from-purple-400 to-gray-900 dark:to-white">
-              Experience
-            </span>
-          </h2>
+          <div class="mb-6" data-aos="fade-up" data-aos-delay="100">
+            <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-purple-600 dark:text-purple-400 mb-2">
+              Career Journey
+            </p>
+            <h2 class="text-2xl md:text-3xl font-bold">
+              <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 dark:from-purple-400 to-gray-900 dark:to-white">
+                Experience
+              </span>
+            </h2>
+            <p class="mt-2 text-sm text-gray-600 dark:text-gray-400 max-w-xl">
+              Roles across product engineering, UI development and scalable web applications.
+            </p>
+          </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4" data-aos="fade-up" data-aos-delay="200">
 
-            <!-- Card 1 -->
-            <div data-aos="fade-up" data-aos-delay="200"
-              class="group relative overflow-hidden rounded-3xl border border-purple-200/80 dark:border-purple-500/30 bg-white dark:bg-[#12111a] p-5 sm:p-6 shadow-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)]">
+            <!-- Card 1 (Current) -->
+            <div
+              class="group relative overflow-hidden rounded-2xl border border-purple-200/80 dark:border-purple-500/30 bg-white dark:bg-[#12111a] p-4 sm:p-5 shadow-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)]">
               <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-purple-500 via-fuchsia-500 to-purple-400">
               </div>
               <div
-                class="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-purple-500/10 blur-2xl pointer-events-none">
+                class="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-purple-500/10 blur-2xl pointer-events-none">
               </div>
 
-              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                <div class="flex items-start gap-4 sm:gap-5 min-w-0">
-                  <div
-                    class="shrink-0 h-16 w-16 rounded-2xl bg-white border border-gray-200 shadow-sm p-2 flex items-center justify-center overflow-hidden">
-                    <img src="assets/company-logos/srf-linkedin.jpg" alt="SRF Limited logo"
-                      class="h-full w-full object-contain rounded-lg" loading="lazy">
-                  </div>
-
-                  <div class="min-w-0">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <h3 class="text-xl font-semibold text-gray-900 dark:text-white leading-tight">UI Engineer</h3>
-                    </div>
-                    <p class="mt-1 font-medium text-gray-700 dark:text-gray-200">SRF Limited</p>
-                    <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
-                      <i class="ri-map-pin-line text-purple-500"></i>
-                      <span>Mount Road, Chennai</span>
-                    </p>
-                  </div>
+              <div class="flex items-start gap-3.5 sm:gap-4">
+                <div
+                  class="shrink-0 h-12 w-12 sm:h-14 sm:w-14 rounded-xl bg-white border border-gray-200 shadow-sm p-1.5 flex items-center justify-center overflow-hidden">
+                  <img src="assets/company-logos/srf-linkedin.jpg" alt="SRF Limited logo"
+                    class="h-full w-full object-contain rounded-md" loading="lazy">
                 </div>
 
-                <div class="shrink-0 sm:text-right">
-                  <span class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">
-                    <i class="ri-calendar-line text-purple-500"></i>
-                    Dec 2026 - Present
-                  </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white leading-tight">UI Engineer</h3>
+                   
+                  </div>
+                  <p class="mt-0.5 text-sm font-medium text-purple-600 dark:text-purple-400">SRF Limited</p>
+                  <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
+                    <span class="inline-flex items-center gap-1.5">
+                      <i class="ri-map-pin-line text-purple-500"></i>Mount Road, Chennai
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <i class="ri-calendar-line text-purple-500"></i>Dec 2026 - Present
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
 
             <!-- Card 2 -->
-            <div data-aos="fade-up" data-aos-delay="300"
-              class="group relative overflow-hidden rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#111118] p-5 sm:p-6 shadow-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)] hover:border-purple-300 dark:hover:border-purple-500/40">
-              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                <div class="flex items-start gap-4 sm:gap-5 min-w-0">
-                  <div
-                    class="shrink-0 h-16 w-16 rounded-2xl bg-white border border-gray-200 shadow-sm p-2 flex items-center justify-center overflow-hidden">
-                    <img src="assets/company-logos/care2data-linkedin.jpg" alt="Care2Data logo"
-                      class="h-full w-full object-contain rounded-lg" loading="lazy">
-                  </div>
-
-                  <div class="min-w-0">
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white leading-tight">Frontend Engineer</h3>
-                    <p class="mt-1 font-medium text-gray-700 dark:text-gray-200">Care2Data Private Limited</p>
-                    <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
-                      <i class="ri-map-pin-line text-purple-500"></i>
-                      <span>RA Puram, Chennai</span>
-                    </p>
-                  </div>
+            <div
+              class="group relative overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#111118] p-4 sm:p-5 shadow-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)] hover:border-purple-300 dark:hover:border-purple-500/40">
+              <div class="flex items-start gap-3.5 sm:gap-4">
+                <div
+                  class="shrink-0 h-12 w-12 sm:h-14 sm:w-14 rounded-xl bg-white border border-gray-200 shadow-sm p-1.5 flex items-center justify-center overflow-hidden">
+                  <img src="assets/company-logos/care2data-linkedin.jpg" alt="Care2Data logo"
+                    class="h-full w-full object-contain rounded-md" loading="lazy">
                 </div>
 
-                <div class="shrink-0 sm:text-right">
-                  <span class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">
-                    <i class="ri-calendar-line text-purple-500"></i>
-                    Dec 2025 - Apr 2026
-                  </span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white leading-tight">Frontend Engineer</h3>
+                  <p class="mt-0.5 text-sm font-medium text-purple-600 dark:text-purple-400">Care2Data Private Limited</p>
+                  <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
+                    <span class="inline-flex items-center gap-1.5">
+                      <i class="ri-map-pin-line text-purple-500"></i>RA Puram, Chennai
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <i class="ri-calendar-line text-purple-500"></i>Dec 2025 - Apr 2026
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
 
             <!-- Card 3 -->
-            <div data-aos="fade-up" data-aos-delay="400"
-              class="group relative overflow-hidden rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#111118] p-5 sm:p-6 shadow-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)] hover:border-purple-300 dark:hover:border-purple-500/40">
-              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                <div class="flex items-start gap-4 sm:gap-5 min-w-0">
-                  <div
-                    class="shrink-0 h-16 w-16 rounded-2xl bg-white border border-gray-200 shadow-sm p-2 flex items-center justify-center overflow-hidden">
-                    <img src="assets/company-logos/careworx-linkedin.jpg" alt="Careworx logo"
-                      class="h-full w-full object-contain rounded-lg" loading="lazy">
-                  </div>
-
-                  <div class="min-w-0">
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white leading-tight">Software Developer</h3>
-                    <p class="mt-1 font-medium text-gray-700 dark:text-gray-200">Careworx Healthcare Private Limited</p>
-                    <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
-                      <i class="ri-map-pin-line text-purple-500"></i>
-                      <span>Ashok Nagar, Chennai</span>
-                    </p>
-                  </div>
+            <div
+              class="group relative overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#111118] p-4 sm:p-5 shadow-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)] hover:border-purple-300 dark:hover:border-purple-500/40">
+              <div class="flex items-start gap-3.5 sm:gap-4">
+                <div
+                  class="shrink-0 h-12 w-12 sm:h-14 sm:w-14 rounded-xl bg-white border border-gray-200 shadow-sm p-1.5 flex items-center justify-center overflow-hidden">
+                  <img src="assets/company-logos/careworx-linkedin.jpg" alt="Careworx logo"
+                    class="h-full w-full object-contain rounded-md" loading="lazy">
                 </div>
 
-                <div class="shrink-0 sm:text-right">
-                  <span class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">
-                    <i class="ri-calendar-line text-purple-500"></i>
-                    Jun 2022 - Aug 2025
-                  </span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white leading-tight">Software Developer</h3>
+                  <p class="mt-0.5 text-sm font-medium text-purple-600 dark:text-purple-400">Careworx Healthcare Private Limited</p>
+                  <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
+                    <span class="inline-flex items-center gap-1.5">
+                      <i class="ri-map-pin-line text-purple-500"></i>Ashok Nagar, Chennai
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <i class="ri-calendar-line text-purple-500"></i>Jun 2022 - Aug 2025
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
 
             <!-- Card 4 -->
-            <div data-aos="fade-up" data-aos-delay="500"
-              class="group relative overflow-hidden rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#111118] p-5 sm:p-6 shadow-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)] hover:border-purple-300 dark:hover:border-purple-500/40">
-              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                <div class="flex items-start gap-4 sm:gap-5 min-w-0">
-                  <div
-                    class="shrink-0 h-16 w-16 rounded-2xl bg-white border border-gray-200 shadow-sm p-2 flex items-center justify-center overflow-hidden">
-                    <img src="assets/company-logos/scentric-linkedin.jpg" alt="Scentric Networks logo"
-                      class="h-full w-full object-contain rounded-lg" loading="lazy">
-                  </div>
-
-                  <div class="min-w-0">
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white leading-tight">Software Developer</h3>
-                    <p class="mt-1 font-medium text-gray-700 dark:text-gray-200">Scentric Networks Private Limited</p>
-                    <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
-                      <i class="ri-map-pin-line text-purple-500"></i>
-                      <span>Anna Nagar, Chennai</span>
-                    </p>
-                  </div>
+            <div
+              class="group relative overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#111118] p-4 sm:p-5 shadow-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)] hover:border-purple-300 dark:hover:border-purple-500/40">
+              <div class="flex items-start gap-3.5 sm:gap-4">
+                <div
+                  class="shrink-0 h-12 w-12 sm:h-14 sm:w-14 rounded-xl bg-white border border-gray-200 shadow-sm p-1.5 flex items-center justify-center overflow-hidden">
+                  <img src="assets/company-logos/scentric-linkedin.jpg" alt="Scentric Networks logo"
+                    class="h-full w-full object-contain rounded-md" loading="lazy">
                 </div>
 
-                <div class="shrink-0 sm:text-right">
-                  <span class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">
-                    <i class="ri-calendar-line text-purple-500"></i>
-                    Jan 2022 - June 2022
-                  </span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white leading-tight">Software Developer</h3>
+                  <p class="mt-0.5 text-sm font-medium text-purple-600 dark:text-purple-400">Scentric Networks Private Limited</p>
+                  <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
+                    <span class="inline-flex items-center gap-1.5">
+                      <i class="ri-map-pin-line text-purple-500"></i>Anna Nagar, Chennai
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <i class="ri-calendar-line text-purple-500"></i>Jan 2022 - June 2022
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -785,103 +756,117 @@
         <!-- ================= EDUCATION ================= -->
         <div>
 
-          <h2 data-aos="fade-up" data-aos-delay="500" class="text-3xl md:text-4xl font-bold mb-4">
-            <span
-              class="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 dark:from-purple-400 to-gray-900 dark:to-white">
-              Education
-            </span>
-          </h2>
+          <div class="mb-6" data-aos="fade-up" data-aos-delay="500">
+            <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-purple-600 dark:text-purple-400 mb-2">
+              Academic Background
+            </p>
+            <h2 class="text-2xl md:text-3xl font-bold">
+              <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 dark:from-purple-400 to-gray-900 dark:to-white">
+                Education
+              </span>
+            </h2>
+            <p class="mt-2 text-sm text-gray-600 dark:text-gray-400 max-w-xl">
+              Foundation in data science and academics that shaped my engineering approach.
+            </p>
+          </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" data-aos="fade-up" data-aos-delay="600">
 
             <!-- Card 1 -->
-            <div data-aos="fade-up" data-aos-delay="600" class="p-5 sm:p-6 rounded-3xl border
+            <div class="p-4 sm:p-5 rounded-2xl border
                  bg-gray-50 dark:bg-[#111118]
                  border-gray-200 dark:border-gray-800
                  transition-all duration-500 ease-out
                  hover:-translate-y-1.5 hover:border-purple-300 dark:hover:border-purple-500/40
                  hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)]">
 
-              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                <div class="min-w-0">
-                  <h3 class="text-xl font-semibold text-gray-900 dark:text-white leading-tight">
-                    B.Sc Data Science
-                    <span class="text-xs text-gray-500 dark:text-gray-400">(CGPA - 7.95)</span>
-                  </h3>
-                  <p class="mt-1 font-medium text-gray-700 dark:text-gray-200">Nehru Memorial College</p>
-                  <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
-                    <i class="ri-map-pin-line text-purple-500"></i>
-                    <span>Puthanampatti, Tiruchirappalli</span>
-                  </p>
+              <div class="flex items-start gap-3.5">
+                <div class="shrink-0 h-11 w-11 rounded-xl flex items-center justify-center
+                            bg-purple-50 text-purple-600 dark:bg-purple-500/10 dark:text-purple-400">
+                  <i class="ri-graduation-cap-line text-lg"></i>
                 </div>
 
-                <div class="shrink-0 sm:text-right">
-                  <span class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">
-                    <i class="ri-calendar-line text-purple-500"></i>
-                    2018 - 2021
-                  </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-base font-semibold text-gray-900 dark:text-white leading-tight">B.Sc Data Science</h3>
+                    <span class="text-[11px] font-medium text-gray-500 dark:text-gray-400">(CGPA - 7.95)</span>
+                  </div>
+                  <p class="mt-0.5 text-sm font-medium text-purple-600 dark:text-purple-400">Nehru Memorial College</p>
+                  <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
+                    <span class="inline-flex items-center gap-1.5">
+                      <i class="ri-map-pin-line text-purple-500"></i>Puthanampatti, Tiruchirappalli
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <i class="ri-calendar-line text-purple-500"></i>2018 - 2021
+                    </span>
+                  </div>
                 </div>
               </div>
 
             </div>
 
             <!-- Card 2 -->
-            <div data-aos="fade-up" data-aos-delay="700" class="p-5 sm:p-6 rounded-3xl border
+            <div class="p-4 sm:p-5 rounded-2xl border
                  bg-gray-50 dark:bg-[#111118]
                  border-gray-200 dark:border-gray-800
                  transition-all duration-500 ease-out
                  hover:-translate-y-1.5 hover:border-purple-300 dark:hover:border-purple-500/40
                  hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)]">
 
-              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                <div class="min-w-0">
-                  <h3 class="text-xl font-semibold text-gray-900 dark:text-white leading-tight">
-                    12th Standard
-                    <span class="text-xs text-gray-500 dark:text-gray-400">(75.7%)</span>
-                  </h3>
-                  <p class="mt-1 font-medium text-gray-700 dark:text-gray-200">Government Higher Secondary School</p>
-                  <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
-                    <i class="ri-map-pin-line text-purple-500"></i>
-                    <span>Moovanur, Tiruchirappalli</span>
-                  </p>
+              <div class="flex items-start gap-3.5">
+                <div class="shrink-0 h-11 w-11 rounded-xl flex items-center justify-center
+                            bg-purple-50 text-purple-600 dark:bg-purple-500/10 dark:text-purple-400">
+                  <i class="ri-graduation-cap-line text-lg"></i>
                 </div>
 
-                <div class="shrink-0 sm:text-right">
-                  <span class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">
-                    <i class="ri-calendar-line text-purple-500"></i>
-                    2017 - 2018
-                  </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-base font-semibold text-gray-900 dark:text-white leading-tight">12th Standard</h3>
+                    <span class="text-[11px] font-medium text-gray-500 dark:text-gray-400">(75.7%)</span>
+                  </div>
+                  <p class="mt-0.5 text-sm font-medium text-purple-600 dark:text-purple-400">Government Higher Secondary School</p>
+                  <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
+                    <span class="inline-flex items-center gap-1.5">
+                      <i class="ri-map-pin-line text-purple-500"></i>Moovanur, Tiruchirappalli
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <i class="ri-calendar-line text-purple-500"></i>2017 - 2018
+                    </span>
+                  </div>
                 </div>
               </div>
 
             </div>
 
             <!-- Card 3 -->
-            <div data-aos="fade-up" data-aos-delay="800" class="p-5 sm:p-6 rounded-3xl border
+            <div class="p-4 sm:p-5 rounded-2xl border
                  bg-gray-50 dark:bg-[#111118]
                  border-gray-200 dark:border-gray-800
                  transition-all duration-500 ease-out
                  hover:-translate-y-1.5 hover:border-purple-300 dark:hover:border-purple-500/40
                  hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.16)] dark:hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.45)]">
 
-              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                <div class="min-w-0">
-                  <h3 class="text-xl font-semibold text-gray-900 dark:text-white leading-tight">
-                    10th Standard
-                    <span class="text-xs text-gray-500 dark:text-gray-400">(89.6%)</span>
-                  </h3>
-                  <p class="mt-1 font-medium text-gray-700 dark:text-gray-200">Government Higher Secondary School</p>
-                  <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
-                    <i class="ri-map-pin-line text-purple-500"></i>
-                    <span>Moovanur, Tiruchirappalli</span>
-                  </p>
+              <div class="flex items-start gap-3.5">
+                <div class="shrink-0 h-11 w-11 rounded-xl flex items-center justify-center
+                            bg-purple-50 text-purple-600 dark:bg-purple-500/10 dark:text-purple-400">
+                  <i class="ri-graduation-cap-line text-lg"></i>
                 </div>
 
-                <div class="shrink-0 sm:text-right">
-                  <span class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">
-                    <i class="ri-calendar-line text-purple-500"></i>
-                    2015 - 2016
-                  </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-base font-semibold text-gray-900 dark:text-white leading-tight">10th Standard</h3>
+                    <span class="text-[11px] font-medium text-gray-500 dark:text-gray-400">(89.6%)</span>
+                  </div>
+                  <p class="mt-0.5 text-sm font-medium text-purple-600 dark:text-purple-400">Government Higher Secondary School</p>
+                  <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
+                    <span class="inline-flex items-center gap-1.5">
+                      <i class="ri-map-pin-line text-purple-500"></i>Moovanur, Tiruchirappalli
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <i class="ri-calendar-line text-purple-500"></i>2015 - 2016
+                    </span>
+                  </div>
                 </div>
               </div>
 
@@ -931,14 +916,10 @@
             </button>
           </div>
 
-          <div class="relative">
-            <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-16 bg-gradient-to-r from-gray-50 dark:from-[#0f1117] to-transparent transition-opacity duration-300"
-              [class.opacity-0]="!canScrollCertsPrev" [class.opacity-100]="canScrollCertsPrev"></div>
-            <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-16 bg-gradient-to-l from-white dark:from-black to-transparent transition-opacity duration-300"
-              [class.opacity-0]="!canScrollCertsNext" [class.opacity-100]="canScrollCertsNext"></div>
-
+          <div>
             <div #certificationsScroller (scroll)="onCertificationsScroll()"
-              class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory px-1 py-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+              class="carousel-edge-mask flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory px-1 py-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+              [class.fade-left]="canScrollCertsPrev" [class.fade-right]="canScrollCertsNext">
 
               <!-- CARD 1 -->
               <div data-cert-card class="group relative rounded-3xl p-px
@@ -1104,7 +1085,7 @@
                    bg-gradient-to-r 
                    from-purple-600 to-pink-500
                    dark:from-purple-400 dark:to-pink-500">
-                Letâ€™s Connect!
+                Lets Connect!
               </span>
             </h2>
 
@@ -1168,7 +1149,7 @@
               </div>
 
               <!-- Button -->
-              <button type="submit" [disabled]="isSending" data-aos="fade-right" data-aos-delay="400" class="w-full py-3 rounded-xl font-semibold
+              <button type="submit" [disabled]="isSending" class="w-full py-3 rounded-xl font-semibold
                  text-white
                  bg-gradient-to-r 
                  from-purple-600 to-pink-500
@@ -1256,8 +1237,120 @@
         </div>
       </div>
     </section>
+  </div>
+</main>
 
-    <!-- Floating Notification -->
+<!-- ================= FOOTER ================= -->
+<footer class="relative overflow-hidden border-t border-gray-200 dark:border-white/10
+       bg-gray-50 text-gray-900 dark:bg-[#07070b] dark:text-white
+       transition-colors duration-500 pt-16 pb-28 sm:pb-32 px-6">
+
+  <!-- Subtle ambient glow -->
+  <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-64 w-[42rem] max-w-full
+              rounded-full bg-purple-500/10 blur-3xl"></div>
+
+  <div class="relative max-w-6xl mx-auto">
+
+    <!-- Top Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12
+                border-b border-gray-200 dark:border-white/10">
+
+      <!-- Brand -->
+      <div class="lg:col-span-5 space-y-5">
+        <a href="#home" class="inline-flex items-center gap-3 group">
+          <img src="assets/glogo.webp" alt="Gokul Govindaraj logo" width="44" height="44" loading="lazy"
+            class="w-11 h-11 rounded-xl transition-transform duration-300 group-hover:scale-105">
+          <span class="text-lg font-bold tracking-tight">Gokul Govindaraj</span>
+        </a>
+        <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-400 max-w-sm">
+          Software Developer crafting scalable Angular &amp; Ionic applications with clean UI,
+          optimized performance, and seamless user experiences.
+        </p>
+
+        <div class="flex items-center gap-3 pt-1">
+          <a href="https://www.linkedin.com/in/gokul-govindaraj-99698b228" target="_blank" rel="noopener noreferrer"
+            aria-label="LinkedIn" title="LinkedIn"
+            class="w-10 h-10 rounded-xl flex items-center justify-center
+                   bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10
+                   text-gray-700 dark:text-gray-300
+                   hover:text-purple-600 dark:hover:text-purple-400 hover:border-purple-400
+                   hover:-translate-y-1 transition-all duration-300">
+            <i class="ri-linkedin-fill text-lg"></i>
+          </a>
+          <a href="mailto:gokulgovindaraj44@gmail.com" aria-label="Email" title="Email"
+            class="w-10 h-10 rounded-xl flex items-center justify-center
+                   bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10
+                   text-gray-700 dark:text-gray-300
+                   hover:text-purple-600 dark:hover:text-purple-400 hover:border-purple-400
+                   hover:-translate-y-1 transition-all duration-300">
+            <i class="ri-mail-line text-lg"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Explore -->
+      <div class="lg:col-span-3">
+        <h3 class="text-xs font-semibold tracking-[0.2em] uppercase text-purple-600 dark:text-purple-400 mb-5">Explore</h3>
+        <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+          <li><a href="#home" class="hover:text-purple-600 dark:hover:text-purple-400 transition">Home</a></li>
+          <li><a href="#about" class="hover:text-purple-600 dark:hover:text-purple-400 transition">About</a></li>
+          <li><a href="#works" class="hover:text-purple-600 dark:hover:text-purple-400 transition">Works</a></li>
+          <li><a href="#projects" class="hover:text-purple-600 dark:hover:text-purple-400 transition">Projects</a></li>
+          <li><a href="#skills" class="hover:text-purple-600 dark:hover:text-purple-400 transition">Skills</a></li>
+          <li><a href="#experience" class="hover:text-purple-600 dark:hover:text-purple-400 transition">Experience</a></li>
+          <li><a href="#certifications" class="hover:text-purple-600 dark:hover:text-purple-400 transition">Certifications</a></li>
+          <li><a href="#contact" class="hover:text-purple-600 dark:hover:text-purple-400 transition">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- CTA -->
+      <div class="lg:col-span-4">
+        <div class="relative h-full rounded-3xl p-px bg-gradient-to-br from-purple-500/40 via-purple-500/10 to-indigo-500/30">
+          <div class="h-full rounded-[23px] p-6 flex flex-col justify-center gap-4
+                      bg-white dark:bg-[#0f1117]">
+            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-purple-600 dark:text-purple-400">Let's Connect</p>
+            <h3 class="text-xl font-semibold leading-snug">Have a project in mind?</h3>
+            <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+              Drop a message through the contact form and let's build something great together.
+            </p>
+            <a href="#contact" class="self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white
+                    bg-gradient-to-r from-purple-600 to-indigo-600
+                    hover:shadow-lg hover:shadow-purple-500/30 hover:gap-3 transition-all duration-300">
+              Let's Talk <i class="ri-arrow-right-line"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4
+                text-xs text-gray-500 dark:text-gray-500">
+
+      <p>&copy; {{ currentYear }} Gokul Govindaraj. All rights reserved.</p>
+
+      <p class="flex items-center gap-1.5">
+        Built with
+        <span class="font-medium text-gray-700 dark:text-gray-300">Angular</span>
+        &amp;
+        <span class="font-medium text-gray-700 dark:text-gray-300">Tailwind CSS</span>
+      </p>
+
+      <a href="#home" aria-label="Back to top" title="Back to top"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full
+               border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5
+               hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-400
+               -translate-y-0.5 transition-all duration-300">
+        Back to top <i class="ri-arrow-up-line"></i>
+      </a>
+
+    </div>
+
+  </div>
+</footer>
+
+<!-- Floating Notification -->
     <div *ngIf="isShowingToast" class="fixed top-6 right-6 z-[9999] w-[300px] max-w-[90%]
          backdrop-blur-xl border rounded-3xl shadow-2xl
          p-4 transition-all duration-300 animate-slideIn
@@ -1329,7 +1422,6 @@
       </a>
 
     </div>
-  </div>
 
   <div *ngIf="showBanner"
     class="fixed bottom-4 left-0 right-0 mx-auto w-[92%] md:w-[700px] bg-white shadow-2xl rounded-xl border border-gray-200 p-4 md:p-6 z-[9999] cookie-slide-up">
@@ -1411,4 +1503,3 @@
     </div>
 
   </div>
-</main>

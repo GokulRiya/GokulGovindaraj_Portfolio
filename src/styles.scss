@@ -15,6 +15,56 @@
 html, body { height: 100%;  scroll-behavior: smooth; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
+/* Keep anchor targets clear of the fixed navbar when clicking nav links */
+section[id] { scroll-margin-top: 5.5rem; }
+
+/* Feather carousel edges directly into the section background (works with flat or gradient bgs) */
+@property --fade-left {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-right {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.carousel-edge-mask {
+  --fade-size: 2.5rem;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--fade-left),
+    #000 calc(100% - var(--fade-right)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--fade-left),
+    #000 calc(100% - var(--fade-right)),
+    transparent 100%
+  );
+  transition: --fade-left 300ms ease, --fade-right 300ms ease;
+}
+
+.carousel-edge-mask.fade-left { --fade-left: var(--fade-size); }
+.carousel-edge-mask.fade-right { --fade-right: var(--fade-size); }
+
+@media (min-width: 640px) {
+  .carousel-edge-mask { --fade-size: 4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [data-aos], [data-aos].aos-animate {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 
 /* Hide scrollbar for Chrome, Safari, and Opera */
 .hide-scrollbar::-webkit-scrollbar {

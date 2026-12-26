@@ -13,6 +13,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('certificationsScroller') certificationsScroller?: ElementRef<HTMLDivElement>;
 
   title = 'Gokul_Portfolio';
+  currentYear = new Date().getFullYear();
   emailForm!: FormGroup;
   isMenuOpen = false;
   isSending = false;
@@ -284,12 +285,6 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnInit() {
-    AOS.init({
-      duration: 1000,
-      easing: 'ease-in-out',
-      once: true, // animation only once
-    });
-
     this.emailForm = this.fb.group({
       fname: ['', [Validators.required, Validators.pattern(/^[A-Za-z\s]+$/)]],
       lname: ['', [Validators.required, Validators.pattern(/^[A-Za-z\s]+$/)]],
@@ -316,6 +311,15 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+    // Angular has rendered all *ngFor cards at this point, so AOS can measure
+    // their real positions once instead of reacting to DOM mutations mid-scroll.
+    AOS.init({
+      duration: 600,
+      easing: 'ease-out',
+      once: true,
+      offset: 60,
+    });
+
     setTimeout(() => {
       this.onTechStackScroll();
       this.onWorksScroll();
@@ -356,7 +360,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
 
   scrollProjects(direction: 'prev' | 'next'): void {
     this.projectsCarouselInteracted = true;
-    this.scrollCarousel(this.projectsScroller?.nativeElement, '[data-project-card]', direction);
+    this.scrollCarousel(this.projectsScroller?.nativeElement, '[data-project-card]', direction, true);
   }
 
   onProjectsScroll(): void {
@@ -371,12 +375,38 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     this.updateCarouselState(this.certificationsScroller?.nativeElement, 'certifications');
   }
 
-  private scrollCarousel(el: HTMLDivElement | undefined, cardSelector: string, direction: 'prev' | 'next'): void {
+  private scrollCarousel(
+    el: HTMLDivElement | undefined,
+    cardSelector: string,
+    direction: 'prev' | 'next',
+    snapToCard = false
+  ): void {
     if (!el) return;
-    const firstCard = el.querySelector<HTMLElement>(cardSelector);
-    const cardWidth = firstCard?.offsetWidth ?? Math.round(el.clientWidth * 0.8);
+    const cards = Array.from(el.querySelectorAll<HTMLElement>(cardSelector));
+    if (!cards.length) return;
+
     const styles = window.getComputedStyle(el);
     const gap = parseFloat(styles.columnGap || styles.gap || '20') || 20;
+
+    if (snapToCard) {
+      // Land exactly on a card's snap-start point so prev/next never overshoots or misses
+      const baseLeft = cards[0].offsetLeft;
+      const offsets = cards.map(card => card.offsetLeft - baseLeft);
+      const current = el.scrollLeft;
+      const epsilon = 8;
+      let target: number;
+      if (direction === 'next') {
+        const next = offsets.find(offset => offset > current + epsilon);
+        target = next ?? el.scrollWidth - el.clientWidth;
+      } else {
+        const prev = [...offsets].reverse().find(offset => offset < current - epsilon);
+        target = prev ?? 0;
+      }
+      el.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+      return;
+    }
+
+    const cardWidth = cards[0].offsetWidth;
     const amount = cardWidth + gap;
     el.scrollBy({ left: direction === 'next' ? amount : -amount, behavior: 'smooth' });
   }
@@ -487,6 +517,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
       const el = this.projectsScroller?.nativeElement;
       if (el) el.scrollTo({ left: 0, behavior: 'smooth' });
       this.onProjectsScroll();
+      AOS.refreshHard();
     }, 0);
   }
 
